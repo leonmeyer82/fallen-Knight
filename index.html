@@ -127,6 +127,12 @@ body.reise .top{display:none}
 .chk.on{background:var(--gold)}
 .q .t{flex:1}.q .t b{display:block;font-weight:600}.q .t span{font-size:13px;color:var(--mute)}
 .xp{font-size:12px;color:var(--gold2);white-space:nowrap}
+.rhythm{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);margin:2px 0 4px}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:5px;font-size:12px;color:var(--mute,#9aa39c)}
+.dots{display:inline-flex;gap:4px}.dots i{width:9px;height:9px;border-radius:50%;border:1px solid #5b6159;display:block}.dots i.d{background:var(--gold);border-color:var(--gold)}.dots i.r{background:#4a5a66;border-color:#4a5a66}.dots i.t{outline:1px solid var(--gold2);outline-offset:1px}
+.ser b{color:var(--gold2);font-weight:600}
+.chk.go{width:auto;padding:0 10px;font-size:13px;color:var(--gold2)}
+.weekh{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
 .daytype{display:flex;gap:8px;margin-top:8px}
 .daytype button{flex:1;border:1px solid var(--line);background:transparent;border-radius:10px;padding:10px;min-height:44px}
 .daytype button.on{background:#2b2214;border-color:var(--gold)}
@@ -139,13 +145,13 @@ body.reise .top{display:none}
 <section id="v-quests" class="view">
   <div class="card">
     <h2 id="qDate">Heute</h2>
-    <p class="mute" id="qSoll"></p>
+    <p class="mute" id="qSoll"></p><p class="small mute" style="margin-top:6px">Häkchen gelten nur für heute. Um 4 Uhr morgens beginnt ein neuer Tag, alles ist wieder offen. Deine Serien und Gesamttage bleiben gespeichert. Verhakt? Einfach nochmal tippen, dann wird es zurückgenommen.</p>
     <div class="daytype" id="dayType"></div>
     <div class="bar" style="margin-top:12px"><i id="qBar" style="width:0"></i></div>
   </div>
-  <div class="card"><h2>Kern-Quests</h2><button class="btn" data-fokus style="width:100%;margin:6px 0 4px">In den Kampf · Fokus-Modus</button><div id="coreList"></div></div>
-  <div class="card"><h2>Schwüre</h2><p class="mute">Gehalten zählt. Ein Bruch kostet nichts außer der Zählung.</p><div id="vowList"></div></div>
-  <div class="card"><h2>Nebenquests</h2><div id="sideList"></div></div>
+  <div class="card"><h2>Kern-Quests</h2><p class="rhythm">Täglich · zählen für den Tagessieg</p><div id="coreList"></div></div>
+  <div class="card"><h2>Schwüre</h2><p class="rhythm">Täglich · abends abhaken, wenn du ihn den ganzen Tag gehalten hast</p><div id="vowList"></div></div>
+  <div class="card"><h2>Nebenquests</h2><p class="rhythm">Täglich · freiwillig, geben Erfahrung und bauen Serien auf</p><div id="sideList"></div><div id="weekList"></div></div>
   <div class="card"><h2>Späher-Mission</h2><p class="mute">Recherche zählt nur mit Ergebnis: drei konkrete Ideen (Format, Hook, Schnitt).</p>
     <div id="spaeher"></div></div>
 </section>
@@ -230,7 +236,7 @@ const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parseKey=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
 const addDays=(k,n)=>{const d=parseKey(k);d.setDate(d.getDate()+n);return dkey(d)};
 const diffDays=(a,b)=>Math.round((parseKey(b)-parseKey(a))/864e5);
-let TODAY=dkey(new Date());const REAL=TODAY;let TDAYS={};
+const DAYSHIFT=4*3600e3;let TODAY=dkey(new Date(Date.now()-DAYSHIFT));const REAL=TODAY;let TDAYS={};
 const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 
 const ATTR=['Körper','Geist','Ruhe','Energie','Verbindung','Bestimmung','Leidenschaft','Handwerk'];
@@ -238,14 +244,14 @@ const CORE=[
  {id:'morgen',n:'Morgenanker',d:'Wecker außer Reichweite, kein Handy bis nach dem Frühstück',xp:15,g:5,a:['Energie','Bestimmung'],pflicht:true},
  {id:'training',n:'Training',d:'Wiedereinstieg: Lauf oder Gym, ruhig aufbauen',xp:25,g:8,a:['Körper','Energie'],pflicht:false},
  {id:'kunde',n:'Kunden-Quest',d:'Eine Akquise-Handlung: Anschreiben, Anruf, Angebot',xp:25,g:8,a:['Bestimmung','Handwerk'],pflicht:true},
- {id:'fokus',n:'Fokusblock',d:'50 Minuten, Handy in einem anderen Raum. Lücken = 3 Atemzüge',xp:20,g:6,a:['Geist','Handwerk'],pflicht:false},
- {id:'chronik',n:'Abend-Chronik',d:'3 Sätze plus erste Handlung für morgen (Seite Chronik)',xp:15,g:5,a:['Geist','Ruhe'],pflicht:true,auto:true}];
+ {id:'fokus',n:'Fokusblock',d:'Nur über den Fokus-Modus: mindestens 45 Minuten am Stück. Wird dann von selbst abgehakt',xp:20,g:6,a:['Geist','Handwerk'],pflicht:false},
+ {id:'chronik',n:'Abend-Chronik',d:'Wird abgehakt, sobald du den Eintrag auf der Seite Chronik speicherst',xp:15,g:5,a:['Geist','Ruhe'],pflicht:true,auto:true}];
 const SIDE=[
  {id:'medi',n:'Meditation',xp:6,g:2,a:['Ruhe']},{id:'lesen',n:'Lesen',xp:6,g:2,a:['Geist']},
  {id:'dehnen',n:'Dehnen & Stabilisation',xp:6,g:2,a:['Körper']},{id:'supp',n:'Supplements',xp:3,g:1,a:['Körper']},
- {id:'wasser',n:'Genug Wasser',xp:3,g:1,a:['Energie']},{id:'schlaf',n:'Handy schläft draußen (ab 23:30)',xp:8,g:3,a:['Ruhe','Energie']},
+ {id:'wasser',n:'Genug Wasser',xp:3,g:1,a:['Energie']},{id:'schlaf',n:'Handy schläft draußen (ab 23:30)',d:'Abends abhaken, wenn das Handy draußen liegt. Geht bis 4 Uhr nachts',xp:8,g:3,a:['Ruhe','Energie']},
  {id:'natur',n:'Draußen in der Natur / Kamera dabei',xp:8,g:3,a:['Leidenschaft']},{id:'freunde',n:'Zeit mit Freunden oder Familie',xp:8,g:3,a:['Verbindung']},
- {id:'kriegsrat',n:'Kriegsrat (Sonntag): Woche planen',xp:20,g:6,a:['Bestimmung'],sonntag:true}];
+ {id:'kriegsrat',n:'Kriegsrat: Woche planen',d:'Wöchentlich, nur sonntags',xp:20,g:6,a:['Bestimmung'],sonntag:true}];
 const VOWS=[{id:'v1',n:'Schwur I · Bildschirm',d:'Kein Scrollen außerhalb von Späher-Blöcken, App-Limit gehalten',a:['Ruhe','Bestimmung']},
  {id:'v2',n:'Schwur II · Klarheit',d:'Heute gehalten',a:['Ruhe','Bestimmung']}];
 const BUDGET=[30,120,120,120,210,210,120,60],TOTALB=BUDGET.reduce((a,b)=>a+b,0);
@@ -292,7 +298,7 @@ async function pull(){if(!SB||!USER)return;
     const q=await SB.from('fk_days').select('day,data').eq('user_id',USER.id).order('day',{ascending:false}).limit(14);
     if(q.data)chHist=q.data.map(x=>({k:x.day,ch:x.data&&x.data.ch}));
     lsSet('fk_state',S);lsSet('fk_day_'+TODAY,D);if(dirty||!r.data||!d.data)push();syncLbl('Synchron');
-    renderAll();if(!S.prolog)prolog();if(S.activeFocus&&FX.phase!=='kampf')fResume();
+    migrateLog();renderAll();if(!S.prolog)prolog();if(S.activeFocus&&FX.phase!=='kampf')fResume();
   }catch(e){syncLbl('Offline, lokal gespeichert')}}
 function syncLbl(t){const e=$('#syncState');if(e)e.textContent=t}
 function note(t){$('#saveNote').textContent=t;clearTimeout(note.t);note.t=setTimeout(()=>$('#saveNote').textContent='',2500)}
@@ -315,6 +321,26 @@ function checkWin(){if(D.won)return;const all=sollList().every(c=>D.done[c.id]);
   const y=addDays(TODAY,-1);S.marsch=(S.lastWin===y||S.lastWin===TODAY||rastCovers(y))?S.marsch+1:1;S.lastWin=TODAY;
   note('Tagessieg · +20 Erfahrung')}
 function rastCovers(k){return S.rast.some(r=>k>=r.from&&k<=addDays(r.from,6))}
+/* ---------- Gewohnheits-Protokoll: jede Quest merkt sich, an welchen Tagen sie erledigt wurde ---------- */
+function L(id){if(!S.log)S.log={};return S.log[id]||(S.log[id]=[])}
+function logSet(id,k,on){const a=L(id),i=a.indexOf(k);if(on&&i<0){a.push(k);a.sort()}else if(!on&&i>=0)a.splice(i,1)}
+function mark(id,on){D.done[id]=on;logSet(id,TODAY,on)}
+function isWeekly(id){return id==='kriegsrat'}
+function streakOf(id){const a=new Set(L(id)),step=isWeekly(id)?7:1;let k=TODAY,n=0;
+  if(!a.has(k)){k=addDays(k,-step);}
+  while(a.has(k)||(!isWeekly(id)&&rastCovers(k)&&n>0)){if(a.has(k))n++;k=addDays(k,-step);if(n>2000)break}
+  return n}
+function totalOf(id){return L(id).length}
+function bestOf(id){const a=[...L(id)].sort();let b=0,c=0,prev=null;const step=isWeekly(id)?7:1;
+  a.forEach(k=>{c=(prev&&addDays(prev,step)===k)?c+1:1;b=Math.max(b,c);prev=k});return b}
+function metaHtml(id){const a=new Set(L(id)),s=streakOf(id),t=totalOf(id),b=bestOf(id);
+  if(isWeekly(id))return `<div class="meta"><span class="ser">${s?`Serie <b>${s} ${s===1?'Woche':'Wochen'}</b>`:'Noch keine Serie'}</span><span>gesamt ${t}×</span></div>`;
+  let d='';for(let i=6;i>=0;i--){const k=addDays(TODAY,-i);d+=`<i class="${a.has(k)?'d':rastCovers(k)?'r':''} ${i===0?'t':''}" title="${parseKey(k).toLocaleDateString('de-DE',{weekday:'short',day:'numeric'})}"></i>`}
+  return `<div class="meta"><span class="dots" aria-label="letzte 7 Tage">${d}</span><span class="ser">${s?`Serie <b>${s} ${s===1?'Tag':'Tage'}</b>`:'Noch keine Serie'}</span><span>gesamt ${t} ${t===1?'Tag':'Tage'}${b>s?` · Rekord ${b}`:''}</span></div>`}
+function migrateLog(){if(S.logV)return;S.log=S.log||{};
+  Object.keys(D.done||{}).forEach(id=>{if(D.done[id])logSet(id,TODAY,true)});
+  VOWS.forEach(v=>{const n=(S.vowStreak&&S.vowStreak[v.id])||0,last=S.vowLast&&S.vowLast[v.id];if(n&&last)for(let i=0;i<n;i++)logSet(v.id,addDays(last,-i),true)});
+  S.logV=1}
 
 /* ---------- scene ---------- */
 function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
@@ -394,15 +420,17 @@ function renderKasse(){const mk=TODAY.slice(0,7),val=+(S.revenue[mk]||0),max=TOL
   <p style="font-size:22px;font-family:Cormorant,serif;margin:4px 0">${val.toLocaleString('de-DE')} €</p>
   <p class="mute">${next?`Bis zur nächsten Brücke: ${(next-val).toLocaleString('de-DE')} €`:'Alle Brücken offen.'}</p>
   <div class="row"><input id="revIn" type="number" min="0" step="50" placeholder="Umsatz diesen Monat (€)" style="max-width:220px"><button class="btn ghost" id="revSave">Eintragen</button></div>`}
-function qRow(q,on,extra=''){return `<div class="q"><button class="chk ${on?'on':''}" data-q="${q.id}" aria-label="${esc(q.n)}">${on?'✓':''}</button><div class="t"><b>${esc(q.n)}</b>${q.d?`<span>${esc(q.d)}</span>`:''}${extra}</div><span class="xp">+${q.xp}</span></div>`}
+function qRow(q,on,extra=''){const btn=(q.id==='fokus'&&!on)?`<button class="chk go" data-fokus aria-label="Fokusblock im Fokus-Modus starten">Start</button>`:`<button class="chk ${on?'on':''}" data-q="${q.id}" aria-label="${esc(q.n)}">${on?'✓':''}</button>`;
+  return `<div class="q">${btn}<div class="t"><b>${esc(q.n)}</b>${q.d?`<span>${esc(q.d)}</span>`:''}${extra}${metaHtml(q.id)}</div><span class="xp">+${q.xp}</span></div>`}
 function renderQuests(){const dt=parseKey(TODAY);
   $('#qDate').textContent=WD[dt.getDay()]+', '+dt.toLocaleDateString('de-DE',{day:'numeric',month:'long'});
   const t=dayType();$('#qSoll').textContent=(t==='pflicht'?'Pflichttag: kleines Soll (Morgenanker, Kunden-Quest, Chronik). Alles Weitere ist Bonus.':'Freier Tag: volles Soll aus allen fünf Kern-Quests.')+(D.won?' Tagessieg erreicht.':'');
   $('#dayType').innerHTML=`<button data-type="pflicht" class="${t==='pflicht'?'on':''}">Pflichttag</button><button data-type="frei" class="${t==='frei'?'on':''}">Freier Tag / Urlaub</button>`;
   const soll=sollList(),n=soll.filter(c=>D.done[c.id]).length;$('#qBar').style.width=(n/soll.length*100)+'%';
   $('#coreList').innerHTML=CORE.map(c=>qRow(c,D.done[c.id],soll.includes(c)?'':'<span> · heute Bonus</span>')).join('');
-  const sun=dt.getDay()===0;$('#sideList').innerHTML=SIDE.filter(s=>!s.sonntag||sun).map(s=>qRow(s,D.done[s.id])).join('');
-  $('#vowList').innerHTML=VOWS.map(v=>`<div class="q"><button class="chk ${D.done[v.id]?'on':''}" data-vow="${v.id}" aria-label="${esc(v.n)}">${D.done[v.id]?'✓':''}</button><div class="t"><b>${esc(v.n)}</b><span>${esc(v.d)} · gehalten in Folge: ${S.vowStreak[v.id]||0} Tage</span></div><span class="xp">+8</span></div>`).join('');
+  const sun=dt.getDay()===0;$('#sideList').innerHTML=SIDE.filter(s=>!s.sonntag).map(s=>qRow(s,D.done[s.id])).join('');
+  const kr=SIDE.find(s=>s.sonntag);$('#weekList').innerHTML=`<p class="rhythm weekh">Wöchentlich</p>`+(sun?qRow(kr,D.done[kr.id]):`<div class="q" style="opacity:.6"><span class="chk" aria-hidden="true"></span><div class="t"><b>${esc(kr.n)}</b><span>Öffnet am Sonntag</span>${metaHtml(kr.id)}</div><span class="xp">+${kr.xp}</span></div>`);
+  $('#vowList').innerHTML=VOWS.map(v=>`<div class="q"><button class="chk ${D.done[v.id]?'on':''}" data-vow="${v.id}" aria-label="${esc(v.n)}">${D.done[v.id]?'✓':''}</button><div class="t"><b>${esc(v.n)}</b><span>${esc(v.d)}</span>${metaHtml(v.id)}</div><span class="xp">+8</span></div>`).join('');
   const sp=D.spaeher||['','',''],spOk=sp.every(x=>x.trim().length>2);
   $('#spaeher').innerHTML=sp.map((x,i)=>`<input data-sp="${i}" value="${esc(x)}" placeholder="Idee ${i+1}" style="margin-top:8px">`).join('')+`<div class="row" style="margin-top:10px"><button class="btn ${D.done.spaeher?'ghost':''}" id="spSave" ${D.done.spaeher?'disabled':''}>${D.done.spaeher?'Mission erfüllt (+15)':'Mission abschließen (+15)'}</button>${spOk||D.done.spaeher?'':'<span class="mute">Erst drei Ideen eintragen</span>'}</div>`;
 }
@@ -460,10 +488,10 @@ document.addEventListener('click',e=>{const ab=e.target.closest('#auIn,#auUp,#au
   if(b.dataset.type){D.type=b.dataset.type;checkWin();save();renderAll();return}
   if(b.dataset.q){const q=[...CORE,...SIDE].find(x=>x.id===b.dataset.q);
     if(q.auto&&!D.done[q.id]){if(!(D.ch&&D.ch.c1)){document.querySelector('nav [data-v=chronik]').click();note('Erst den Eintrag schreiben');return}}
-    const on=!D.done[q.id];D.done[q.id]=on;give(q.xp,q.g,q.a,on?1:-1);if(on)checkWin();save();renderAll();return}
-  if(b.dataset.vow){const v=VOWS.find(x=>x.id===b.dataset.vow),on=!D.done[v.id];D.done[v.id]=on;give(8,3,v.a,on?1:-1);
-    if(on){S.vowStreak[v.id]=(S.vowLast[v.id]===addDays(TODAY,-1)?S.vowStreak[v.id]:0)+1;S.vowLast[v.id]=TODAY}else{S.vowStreak[v.id]=Math.max(0,S.vowStreak[v.id]-1);S.vowLast[v.id]=addDays(TODAY,-1)}
-    save();renderAll();return}
+    if(q.id==='fokus'){if(!D.done.fokus){fOpen();return}note('Der Fokusblock kommt aus dem Fokus-Modus und bleibt für heute stehen');return}
+    const on=!D.done[q.id];mark(q.id,on);give(q.xp,q.g,q.a,on?1:-1);if(on)checkWin();else if(D.won&&!sollList().every(c=>D.done[c.id]))D.won=false;save();renderAll();return}
+  if(b.dataset.vow){const v=VOWS.find(x=>x.id===b.dataset.vow),on=!D.done[v.id];mark(v.id,on);give(8,3,v.a,on?1:-1);
+        save();renderAll();return}
   if(false){const i=+b.dataset.stage,has=S.stages.includes(i);S.stages=has?S.stages.filter(x=>x!==i):[...S.stages,i];give(30,10,['Handwerk','Leidenschaft'],has?-1:1);save();renderAll();return}
   if(b.id==='start10'){S.starts++;give(5,1,['Bestimmung']);save();renderAll();note('Angefangen. Das zählt.');return}
   if(b.id==='bgm'){if(BGM){audioStop();BGM=false}else{audioStart('musik');BGM=true}b.setAttribute('aria-pressed',BGM);b.innerHTML=bgmIcon();return}
@@ -505,10 +533,10 @@ document.addEventListener('click',e=>{const ab=e.target.closest('#auIn,#auUp,#au
   if(b.id==='revSave'){const v=+$('#revIn').value;if(!(v>=0))return;S.revenue[TODAY.slice(0,7)]=v;save();renderAll();return}
   if(b.id==='scrSave'){const v=+String($('#scrIn').value).replace(',','.');if(!(v>0))return;S.screen.push({k:TODAY,h:v});save();renderAll();return}
   if(b.id==='spSave'){const sp=[...document.querySelectorAll('[data-sp]')].map(i=>i.value);D.spaeher=sp;if(!sp.every(x=>x.trim().length>2)){note('Drei Ideen eintragen');return}
-    D.done.spaeher=true;give(15,5,['Handwerk','Leidenschaft']);save();renderAll();return}
+    mark('spaeher',true);give(15,5,['Handwerk','Leidenschaft']);save();renderAll();return}
   if(b.id==='chSave'){D.ch={c1:$('#c1').value.trim(),c2:$('#c2').value.trim(),c3:$('#c3').value.trim(),c4:$('#c4').value.trim()};
     if(!D.ch.c1&&!D.ch.c2&&!D.ch.c3){$('#chMsg').textContent='Mindestens ein Satz.';return}
-    if(!D.done.chronik){D.done.chronik=true;give(15,5,['Geist','Ruhe']);checkWin()}
+    if(!D.done.chronik){mark('chronik',true);give(15,5,['Geist','Ruhe']);checkWin()}
     $('#chMsg').textContent='Festgehalten.';save();renderAll();return}
   if(b.id==='rastUse'){S.rast.push({from:TODAY});save();renderAll();return}
   if(b.dataset.buy){const s=SETS.find(x=>x.id===b.dataset.buy);if(S.gold<s.cost)return;S.gold-=s.cost;S.owned.push(s.id);S.set=s.id;S.dur=100;save();renderAll();return}
@@ -613,7 +641,7 @@ function fTick(){clearTimeout(FX.tick);if(FX.phase!=='kampf')return;const now=Da
   if(rem<=0){fFinish('sieg');return}FX.tick=setTimeout(fTick,1000)}
 function fFinish(res){clearTimeout(FX.tick);FX.result=res;FX.done=Math.min(FX.dur*60,Math.round((Date.now()-FX.start)/1000));audioStop();try{FX.wake&&FX.wake.release()}catch(e){}
   S.activeFocus=null;const mins=FX.done/60,xp=Math.floor(mins/25*20);if(xp>0)give(xp,Math.round(xp/3),['Geist','Handwerk']);
-  if(res==='sieg'&&FX.dur>=45&&!D.done.fokus){D.done.fokus=true;give(20,6,['Geist','Handwerk']);checkWin()}
+  if(res==='sieg'&&FX.dur>=45&&!D.done.fokus){mark('fokus',true);give(20,6,['Geist','Handwerk']);checkWin()}
   S.focus=S.focus||{min:0,n:0};S.focus.min+=Math.round(mins);S.focus.n++;if(FX.task.startsWith('Endgegner'))S.bossMin=(S.bossMin||0)+Math.round(mins);
   {const si=stageOf(FX.task);if(si>=0){S.stageMin=S.stageMin||{};S.stageMin[si]=(S.stageMin[si]||0)+mins}}
   S.taskMin=S.taskMin||{};S.taskMin[FX.task]=(S.taskMin[FX.task]||0)+mins;FX.stageAsk=stageOf(FX.task)>=0&&!S.stages.includes(stageOf(FX.task));FX.stageDone=null;
@@ -623,7 +651,7 @@ function fMediTick(){clearTimeout(FX.tick);if(FX.phase!=='medi')return;const now
   const b=$('#fBreath');if(b){const ph=Math.floor((now-FX.start)/4500)%2===0;b.textContent=ph?'Einatmen':'Ausatmen';b.style.transform=ph?'scale(1.35)':'scale(1)'}
   if(rem<=0){const si=stageOf(FX.task);S.stageMin=S.stageMin||{};S.stageMin[si]=(S.stageMin[si]||0)+FX.lateMin;
     if(!S.stages.includes(si)){S.stages=[...S.stages,si];give(30,10,['Handwerk','Leidenschaft'])}
-    if(!D.done.medi){D.done.medi=true;give(6,2,['Ruhe'])}else give(6,2,['Ruhe']);
+    if(!D.done.medi){mark('medi',true);give(6,2,['Ruhe'])}else give(6,2,['Ruhe']);
     D.fokusNotes=D.fokusNotes||[];D.fokusNotes.push({t:'Nachgetragen, mit 5 Minuten Meditation',min:FX.lateMin,task:FX.task});save();
     $('#fIn').innerHTML=`<h2>Etappe nachgetragen</h2><p>${esc(FX.task.slice(11))} ist erledigt${FX.lateMin?`, ${FX.lateMin} Min. angerechnet`:''}. Die Meditation ist abgehakt.</p><button class="btn" id="fDone">Zurück zur Reise</button>`;FX.phase='';renderAll();return}
   FX.tick=setTimeout(fMediTick,500)}
@@ -641,9 +669,10 @@ document.body.classList.add('reise','atHero');
 const ls=lsGet('fk_state');
 if(ls)S={...fresh(),...ls};else{Object.assign(S,{xp:8,gold:3,bossMin:11,focus:{min:11,n:1},regionStart:'2026-12-11',prolog:true})}
 const ld=lsGet('fk_day_'+TODAY);if(ld)D={...D,...ld};
-renderAll();
+migrateLog();renderAll();
 if(!S.prolog)prolog();
 if(S.activeFocus)setTimeout(fResume,50);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!TEST&&dkey(new Date(Date.now()-DAYSHIFT))!==REAL&&!S.activeFocus)location.reload()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async()=>{if(!SB){syncLbl('Nur auf diesem Gerät');return}
   const {data}=await SB.auth.getSession();USER=data.session&&data.session.user;
