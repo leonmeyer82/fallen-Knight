@@ -41,7 +41,7 @@
 "t": "11:00",
 "kind": "task",
 "title": "Feinschnitt: Tiefpunkt und Neustart",
-"dur": 180
+"dur": 120
 },
 {
 "id": "cu-06",
@@ -83,7 +83,7 @@
 "t": "19:00",
 "kind": "task",
 "title": "Recht: 1 Thema lernen",
-"dur": 60
+"dur": 45
 },
 {
 "id": "cu-11",
@@ -91,7 +91,7 @@
 "t": "19:00",
 "kind": "task",
 "title": "Recht: 1 Thema lernen",
-"dur": 60
+"dur": 45
 },
 {
 "id": "cu-12",
@@ -99,7 +99,7 @@
 "t": "19:00",
 "kind": "task",
 "title": "Recht: 1 Thema lernen",
-"dur": 60
+"dur": 45
 },
 {
 "id": "cu-13",
@@ -116,7 +116,7 @@
 "t": "14:00",
 "kind": "task",
 "title": "Recht: 1 Thema lernen",
-"dur": 60
+"dur": 45
 },
 {
 "id": "cu-15",
@@ -132,7 +132,7 @@
 "d": "2027-01-10",
 "kind": "task",
 "title": "Recht: 1 Thema lernen",
-"dur": 60,
+"dur": 45,
 "t": "10:00"
 },
 {
@@ -141,7 +141,7 @@
 "t": "19:00",
 "kind": "task",
 "title": "Recht: 1 Thema lernen",
-"dur": 60
+"dur": 45
 },
 {
 "id": "cu-18",
@@ -149,7 +149,7 @@
 "t": "19:00",
 "kind": "task",
 "title": "Recht: 1 Thema lernen",
-"dur": 60
+"dur": 45
 },
 {
 "id": "cu-19",
@@ -157,14 +157,14 @@
 "t": "19:00",
 "kind": "task",
 "title": "Recht: 1 Thema lernen",
-"dur": 60
+"dur": 45
 },
 {
 "id": "cu-20",
 "d": "2027-01-15",
 "kind": "task",
 "title": "Animation: Block 1",
-"dur": 150,
+"dur": 180,
 "t": "10:00"
 },
 {
@@ -172,7 +172,7 @@
 "d": "2027-01-16",
 "kind": "task",
 "title": "Animation: Block 2",
-"dur": 150,
+"dur": 180,
 "t": "10:00"
 },
 {
@@ -180,7 +180,7 @@
 "d": "2027-01-17",
 "kind": "task",
 "title": "Recht: Fälle üben",
-"dur": 90,
+"dur": 120,
 "t": "10:00"
 },
 {
@@ -189,7 +189,7 @@
 "t": "19:00",
 "kind": "task",
 "title": "Recht: 1 Thema lernen",
-"dur": 60
+"dur": 45
 },
 {
 "id": "cu-24",
@@ -197,7 +197,7 @@
 "t": "19:00",
 "kind": "task",
 "title": "Recht: 1 Thema lernen",
-"dur": 60
+"dur": 45
 },
 {
 "id": "cu-25",
@@ -205,14 +205,14 @@
 "t": "19:00",
 "kind": "task",
 "title": "Recht: 1 Thema lernen",
-"dur": 60
+"dur": 45
 },
 {
 "id": "cu-26",
 "d": "2027-01-22",
 "kind": "task",
 "title": "Animation: Block 3",
-"dur": 150,
+"dur": 120,
 "t": "10:00"
 },
 {
@@ -220,7 +220,7 @@
 "d": "2027-01-23",
 "kind": "task",
 "title": "Recht: Fälle üben",
-"dur": 90,
+"dur": 120,
 "t": "10:00"
 },
 {
@@ -228,7 +228,7 @@
 "d": "2027-01-24",
 "kind": "task",
 "title": "Meilenstein: Animation Block 4, Animation fertig",
-"dur": 150,
+"dur": 120,
 "t": "10:00"
 },
 {
@@ -244,7 +244,7 @@
 "d": "2027-01-26",
 "kind": "task",
 "title": "Recht: Wiederholen, was in der Probeklausur gehakt hat",
-"dur": 60,
+"dur": 30,
 "t": "18:30"
 },
 {

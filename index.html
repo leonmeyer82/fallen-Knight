@@ -796,8 +796,8 @@ function peSave(id){const k=$('#peKind').value,days=[...document.querySelectorAl
   else if(id){Object.assign(P().find(x=>x.id===id),o,{d:date})}
   else P().push({id:uid(),...o,d:date,done:false});
   save();closeModal();renderAll();note('Eingeplant')}
-async function seedPlan(){if(S.seedV)return;try{const r=await fetch('seed-plan.json',{cache:'no-store'});if(!r.ok)return;const a=await r.json();
-  const have=new Set(P().map(x=>x.id));a.forEach(x=>{if(!have.has(x.id))P().push({...x,done:false})});S.seedV=1;save();renderAll()}catch(e){}}
+async function seedPlan(){if(S.seedV===2)return;try{const r=await fetch('seed-plan.json',{cache:'no-store'});if(!r.ok)return;const a=await r.json();
+  const OLD={"cu-01": 30, "cu-02": 120, "cu-03": 120, "cu-04": 120, "cu-05": 180, "cu-06": 210, "cu-07": 120, "cu-08": 45, "cu-09": 210, "cu-10": 60, "cu-11": 60, "cu-12": 60, "cu-13": 120, "cu-14": 60, "cu-15": 60, "cu-16": 60, "cu-17": 60, "cu-18": 60, "cu-19": 60, "cu-20": 150, "cu-21": 150, "cu-22": 90, "cu-23": 60, "cu-24": 60, "cu-25": 60, "cu-26": 150, "cu-27": 90, "cu-28": 150, "cu-29": 120, "cu-30": 60, "cu-31": 30, "cu-32": 30, "cu-33": 15, "cu-34": 15, "cu-35": 15};const have=new Set(P().map(x=>x.id));a.forEach(x=>{if(!have.has(x.id)){if(!S.seedV)P().push({...x,done:false})}else{const it=P().find(y=>y.id===x.id);if(it&&it.dur===OLD[x.id])it.dur=x.dur}});S.seedV=2;save();renderAll()}catch(e){}}
 
 /* ---------- boot ---------- */
 document.body.classList.add('reise','atHero');
