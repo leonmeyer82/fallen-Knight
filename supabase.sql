@@ -15,3 +15,6 @@ alter table public.fk_state enable row level security;
 alter table public.fk_days enable row level security;
 create policy "nur eigene Daten" on public.fk_state for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 create policy "nur eigene Daten" on public.fk_days for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.fk_state, public.fk_days to authenticated;
+revoke all on public.fk_state, public.fk_days from anon;
