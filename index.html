@@ -202,7 +202,7 @@ select{width:100%;min-height:44px;background:#0f1512;color:var(--ink);border:1px
   </div>
   <div class="card"><h2>Rüstungssets</h2><p class="mute">Nur komplette Sets. Haltbarkeit sinkt bei Niederlagen; jeder Tagessieg repariert 10 Punkte.</p><div id="sets"></div></div>
   <div class="card"><h2>Rast-Marken</h2><p class="mute">5 pro Jahr, je bis zu 7 Tage. Während der Rast wartet der Gegner.</p><div class="rast" id="rastDots"></div><div id="rastCtl"></div></div>
-  <div class="card"><h2>Konto und Sync</h2><p class="mute">Status: <b id="syncState">…</b> · App-Version 7</p><div class="row"><button class="btn ghost" id="expBtn">Sicherung herunterladen</button><button class="btn ghost" id="auOut">Abmelden</button></div></div>
+  <div class="card"><h2>Konto und Sync</h2><p class="mute">Status: <b id="syncState">…</b> · App-Version 8</p><div class="row"><button class="btn ghost" id="expBtn">Sicherung herunterladen</button><button class="btn ghost" id="auOut">Abmelden</button></div></div>
   <div class="card"><h2>Narben</h2><p class="mute">Jede Niederlage hinterlässt eine Narbe und einen Lehrsatz. Jede Narbe stärkt ein Attribut.</p><div id="scars"></div></div>
 </section>
 
@@ -443,9 +443,9 @@ function renderBoss(){
 }
 function renderToday(){const el=$('#todayCard');if(!el)return;const dt=parseKey(TODAY);
   const items=itemsOn(TODAY),inPlan=new Set(items.filter(x=>x.kind==='quest').map(x=>x.ref));if(items.some(x=>x.kind==='fokus'))inPlan.add('fokus');
-  const extra=sollList().filter(c=>!inPlan.has(c.id)).map(c=>({kind:'quest',ref:c.id,d:TODAY,t:'',id:'soll-'+c.id,soll:true}));
+  const sl=sollList(),extra=CORE.filter(c=>!inPlan.has(c.id)).map(c=>({kind:c.id==='fokus'?'fokus':'quest',ref:c.id,d:TODAY,t:'',id:'soll-'+c.id,soll:true,bonus:!sl.includes(c),title:c.n}));
   const vows=VOWS.map(v=>({vow:v}));
-  const all=[...items,...extra],dn=all.filter(isDone).length+VOWS.filter(v=>D.done[v.id]).length,tot=all.length+VOWS.length;
+  const all=[...items,...extra.filter(x=>!x.bonus),...extra.filter(x=>x.bonus)],dn=all.filter(isDone).length+VOWS.filter(v=>D.done[v.id]).length,tot=all.length+VOWS.length;
   const sideN=SIDE.filter(s=>!s.sonntag&&!inPlan.has(s.id)).length;
   el.innerHTML=`<div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Heute</h2><span class="mute">${WD[dt.getDay()]}, ${dt.toLocaleDateString('de-DE',{day:'numeric',month:'long'})}</span></div>
   <p class="mute" style="margin:4px 0 8px">${dn} von ${tot} erledigt${D.won?' · Tagessieg':''}</p><div class="bar" style="height:6px;margin-bottom:6px"><i style="width:${tot?dn/tot*100:0}%"></i></div>
@@ -749,7 +749,7 @@ function planAction(it){const dn=isDone(it),today=it.d===TODAY;
   return `<button class="chk ${dn?'on':''}" data-pdone="${it.id}" aria-label="${esc(itemTitle(it))} erledigt">${dn?'✓':''}</button>`}
 function planRow(it,opts={}){const dn=isDone(it);
   return `<div class="pi ${dn?'dn':''} k-${it.kind}">${planAction(it)}<div class="pt">${it.t?`${it.t}<small>${endT(it.t,it.dur)}</small>`:`<small>${it.ref==='chronik'?'abends':it.ref==='morgen'?'morgens':'jederzeit'}</small>`}</div>
-  <button class="pb" ${it.soll?'data-goto="quests"':`data-pedit="${it.rec?'r:'+it.rid:it.id}"`}><b>${esc(itemTitle(it))}</b><span>${it.soll?'Kern-Quest · heutiges Soll':KIND[it.kind]}${it.dur?' · '+durTxt(it.dur):''}${it.rec?' · wiederholt sich':''}</span></button></div>`}
+  <button class="pb" ${it.soll?'data-goto="quests"':`data-pedit="${it.rec?'r:'+it.rid:it.id}"`}><b>${esc(itemTitle(it))}</b><span>${it.soll?(it.bonus?'Kern-Quest · heute Bonus':'Kern-Quest · heutiges Soll'):KIND[it.kind]}${it.dur?' · '+durTxt(it.dur):''}${it.rec?' · wiederholt sich':''}</span></button></div>`}
 function leftItems(){return P().filter(x=>!x.dropped&&x.d<TODAY&&x.kind!=='quest'&&!isDone(x)).sort((a,b)=>a.d.localeCompare(b.d))}
 function openToday(){return P().filter(x=>!x.dropped&&x.d===TODAY&&x.kind!=='quest'&&!isDone(x))}
 function leftRow(it){return `<div class="pi"><div class="pb" style="cursor:default"><b>${esc(itemTitle(it))}</b><span>${it.d===TODAY?'heute':'geplant für '+parseKey(it.d).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})}</span>
@@ -826,7 +826,7 @@ migrateLog();renderAll();seedPlan();
 if(!S.prolog)prolog();
 if(S.activeFocus)setTimeout(fResume,50);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!TEST&&dkey(new Date(Date.now()-DAYSHIFT))!==REAL&&!S.activeFocus)location.reload()});
-const APPV='7';
+const APPV='8';
 async function checkUpdate(){if(TEST||S.activeFocus||!navigator.onLine)return;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();
   if(j.v&&j.v!==APPV){const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{});
     if(!sessionStorage.getItem('fk_upd_'+j.v)){sessionStorage.setItem('fk_upd_'+j.v,1);location.reload()}}}catch(e){}}
