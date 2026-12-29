@@ -200,7 +200,7 @@ select{width:100%;min-height:44px;background:#0f1512;color:var(--ink);border:1px
   </div>
   <div class="card"><h2>Rüstungssets</h2><p class="mute">Nur komplette Sets. Haltbarkeit sinkt bei Niederlagen; jeder Tagessieg repariert 10 Punkte.</p><div id="sets"></div></div>
   <div class="card"><h2>Rast-Marken</h2><p class="mute">5 pro Jahr, je bis zu 7 Tage. Während der Rast wartet der Gegner.</p><div class="rast" id="rastDots"></div><div id="rastCtl"></div></div>
-  <div class="card"><h2>Konto und Sync</h2><p class="mute">Status: <b id="syncState">…</b></p><div class="row"><button class="btn ghost" id="expBtn">Sicherung herunterladen</button><button class="btn ghost" id="auOut">Abmelden</button></div></div>
+  <div class="card"><h2>Konto und Sync</h2><p class="mute">Status: <b id="syncState">…</b> · App-Version 6</p><div class="row"><button class="btn ghost" id="expBtn">Sicherung herunterladen</button><button class="btn ghost" id="auOut">Abmelden</button></div></div>
   <div class="card"><h2>Narben</h2><p class="mute">Jede Niederlage hinterlässt eine Narbe und einen Lehrsatz. Jede Narbe stärkt ein Attribut.</p><div id="scars"></div></div>
 </section>
 
@@ -808,6 +808,11 @@ migrateLog();renderAll();seedPlan();
 if(!S.prolog)prolog();
 if(S.activeFocus)setTimeout(fResume,50);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!TEST&&dkey(new Date(Date.now()-DAYSHIFT))!==REAL&&!S.activeFocus)location.reload()});
+const APPV='6';
+async function checkUpdate(){if(TEST||S.activeFocus||!navigator.onLine)return;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();
+  if(j.v&&j.v!==APPV){const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{});
+    if(!sessionStorage.getItem('fk_upd_'+j.v)){sessionStorage.setItem('fk_upd_'+j.v,1);location.reload()}}}catch(e){}}
+checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async()=>{if(!SB){syncLbl('Nur auf diesem Gerät');return}
   const {data}=await SB.auth.getSession();USER=data.session&&data.session.user;
