@@ -116,6 +116,7 @@ body.reise .top{display:none}
 <section id="v-reise" class="view on">
   <div class="scene" id="scene" role="button" tabindex="0" aria-label="Szene. Tippen für Details"></div>
   <div class="rstat" id="rStat"><div><h1>The Fallen Knight</h1><small id="rRegion">Region I · Die Weite</small></div><div class="pills" id="rPills"></div></div>
+  <div class="card" id="todayCard"></div>
   <div class="card" id="bossCard"></div>
   <div class="card" id="kasseCard"></div>
 </section>
@@ -147,6 +148,7 @@ body.reise .top{display:none}
 .wdchips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}.chip{min-width:40px;min-height:38px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit}.chip.on{background:var(--gold);color:#1a130a;border-color:var(--gold)}
 select{width:100%;min-height:44px;background:#0f1512;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px}
 @media(min-width:1000px){#v-plan .card:last-child{grid-column:1/-1}}
+.fold{display:block;margin:10px 0 4px;color:var(--gold2)}.fixed{color:var(--ok)}
 .weekh{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
 .daytype{display:flex;gap:8px;margin-top:8px}
 .daytype button{flex:1;border:1px solid var(--line);background:transparent;border-radius:10px;padding:10px;min-height:44px}
@@ -200,7 +202,7 @@ select{width:100%;min-height:44px;background:#0f1512;color:var(--ink);border:1px
   </div>
   <div class="card"><h2>Rüstungssets</h2><p class="mute">Nur komplette Sets. Haltbarkeit sinkt bei Niederlagen; jeder Tagessieg repariert 10 Punkte.</p><div id="sets"></div></div>
   <div class="card"><h2>Rast-Marken</h2><p class="mute">5 pro Jahr, je bis zu 7 Tage. Während der Rast wartet der Gegner.</p><div class="rast" id="rastDots"></div><div id="rastCtl"></div></div>
-  <div class="card"><h2>Konto und Sync</h2><p class="mute">Status: <b id="syncState">…</b> · App-Version 6</p><div class="row"><button class="btn ghost" id="expBtn">Sicherung herunterladen</button><button class="btn ghost" id="auOut">Abmelden</button></div></div>
+  <div class="card"><h2>Konto und Sync</h2><p class="mute">Status: <b id="syncState">…</b> · App-Version 7</p><div class="row"><button class="btn ghost" id="expBtn">Sicherung herunterladen</button><button class="btn ghost" id="auOut">Abmelden</button></div></div>
   <div class="card"><h2>Narben</h2><p class="mute">Jede Niederlage hinterlässt eine Narbe und einen Lehrsatz. Jede Narbe stärkt ein Attribut.</p><div id="scars"></div></div>
 </section>
 
@@ -430,7 +432,8 @@ function renderBoss(){
   let h=`<h2>${esc(BOSS.n)}</h2><p class="mute">${esc(BOSS.d)} Kampftag: ${parseKey(bossDate()).toLocaleDateString('de-DE',{day:'numeric',month:'long'})}${rastDays()?` (verschoben durch Rast)`:''}</p>
   <p class="mute">${done} von ${STAGES.length} Etappen erledigt · Etappen schließt du nur im Fokus-Modus ab.</p>`;
   h+=`<p class="mute" style="margin:8px 0 4px">Leben des Schattens: ${Math.round(bossHP()*100)} %</p><div class="hp2"><i style="width:${(bossHP()*100).toFixed(1)}%"></i></div>`;
-  if(!S.bossResult){h+=STAGES.map((s,i)=>{const dn=S.stages.includes(i),m=smin(i),pct=Math.min(100,m/BUDGET[i]*100);
+  if(!S.bossResult){h+=`<button class="lnk fold" id="bossFold" aria-expanded="${!!PV.bossOpen}">${PV.bossOpen?'Etappen ausblenden ⌃':'Alle '+STAGES.length+' Etappen anzeigen ⌄'}</button>`;
+    if(PV.bossOpen)h+=STAGES.map((s,i)=>{const dn=S.stages.includes(i),m=smin(i),pct=Math.min(100,m/BUDGET[i]*100);
     return `<div class="stg"><div class="stg-h"><span class="dot ${dn?'on':''}" aria-hidden="true">${dn?'✓':''}</span><b>${esc(s)}</b><span class="mute">${dn?'erledigt':`${m} / ${BUDGET[i]} Min.`}</span></div>
     <div class="bar" style="height:6px"><i style="width:${dn?100:pct}%"></i></div>
     <div class="row" style="justify-content:flex-end;margin-top:6px">${dn?`<button class="lnk" data-unstage="${i}">zurücksetzen</button>`:`<button class="btn ghost sm" data-fstage="${i}">Kämpfen</button>`}</div></div>`}).join('');
@@ -438,6 +441,18 @@ function renderBoss(){
   else h+=`<p>${S.bossResult==='sieg'?'Besiegt. Der Schatten ist fort.':'Verloren. Die Narbe bleibt, die Erfahrung auch.'}</p>`;
   $('#bossCard').innerHTML=h;
 }
+function renderToday(){const el=$('#todayCard');if(!el)return;const dt=parseKey(TODAY);
+  const items=itemsOn(TODAY),inPlan=new Set(items.filter(x=>x.kind==='quest').map(x=>x.ref));if(items.some(x=>x.kind==='fokus'))inPlan.add('fokus');
+  const extra=sollList().filter(c=>!inPlan.has(c.id)).map(c=>({kind:'quest',ref:c.id,d:TODAY,t:'',id:'soll-'+c.id,soll:true}));
+  const vows=VOWS.map(v=>({vow:v}));
+  const all=[...items,...extra],dn=all.filter(isDone).length+VOWS.filter(v=>D.done[v.id]).length,tot=all.length+VOWS.length;
+  const sideN=SIDE.filter(s=>!s.sonntag&&!inPlan.has(s.id)).length;
+  el.innerHTML=`<div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Heute</h2><span class="mute">${WD[dt.getDay()]}, ${dt.toLocaleDateString('de-DE',{day:'numeric',month:'long'})}</span></div>
+  <p class="mute" style="margin:4px 0 8px">${dn} von ${tot} erledigt${D.won?' · Tagessieg':''}</p><div class="bar" style="height:6px;margin-bottom:6px"><i style="width:${tot?dn/tot*100:0}%"></i></div>
+  ${all.map(x=>planRow(x)).join('')}
+  ${VOWS.map(v=>`<div class="pi ${D.done[v.id]?'dn':''}"><button class="chk ${D.done[v.id]?'on':''}" data-vow="${v.id}" aria-label="${esc(v.n)}">${D.done[v.id]?'✓':''}</button><div class="pt"><small>abends</small></div><div class="pb" style="cursor:default"><b>${esc(v.n)}</b><span>Schwur</span></div></div>`).join('')}
+  <p class="small mute" style="margin-top:10px">${sideN?`${sideN} weitere Nebenquests sind heute freiwillig. Plane die, die du fest machen willst, mit Uhrzeit ein: dann stehen sie hier.`:''}</p>
+  <div class="row" style="gap:8px"><button class="btn ghost sm" data-padd="">+ Planen</button><button class="btn ghost sm" data-goto="quests">Alle Quests</button></div>`}
 function renderKasse(){const mk=TODAY.slice(0,7),val=+(S.revenue[mk]||0),max=TOLL[2];
   const next=TOLL.find(t=>val<t);
   $('#kasseCard').innerHTML=`<h2>Kriegskasse</h2><p class="mute">Echter Gesamtumsatz diesen Monat. Ziel: 15.000 € Monatsumsatz bis Juli 2027. Mautbrücken bei ${TOLL.map(t=>t.toLocaleString('de-DE')+' €').join(' · ')}: mit dem Betrag direkt hinüber, ohne ihn der Umweg durchs Gebirge (ein Gegner mehr, eine Woche länger).</p>
@@ -454,7 +469,7 @@ function renderQuests(){const dt=parseKey(TODAY);
   $('#dayType').innerHTML=`<button data-type="pflicht" class="${t==='pflicht'?'on':''}">Pflichttag</button><button data-type="frei" class="${t==='frei'?'on':''}">Freier Tag / Urlaub</button>`;
   const soll=sollList(),n=soll.filter(c=>D.done[c.id]).length;$('#qBar').style.width=(n/soll.length*100)+'%';
   $('#coreList').innerHTML=CORE.map(c=>qRow(c,D.done[c.id],soll.includes(c)?'':'<span> · heute Bonus</span>')).join('');
-  const sun=dt.getDay()===0;$('#sideList').innerHTML=SIDE.filter(s=>!s.sonntag).map(s=>qRow(s,D.done[s.id])).join('');
+  const sun=dt.getDay()===0;const recQ=new Set(R().filter(r=>r.kind==='quest').map(r=>r.ref));$('#sideList').innerHTML=SIDE.filter(s=>!s.sonntag).map(s=>qRow(s,D.done[s.id],recQ.has(s.id)?'<span class="fixed"> · fest eingeplant, steht auf der Reise-Seite</span>':`<button class="lnk" data-splan="${s.id}" style="display:block;margin-top:2px">fest einplanen</button>`)).join('');
   const kr=SIDE.find(s=>s.sonntag);$('#weekList').innerHTML=`<p class="rhythm weekh">Wöchentlich</p>`+(sun?qRow(kr,D.done[kr.id]):`<div class="q" style="opacity:.6"><span class="chk" aria-hidden="true"></span><div class="t"><b>${esc(kr.n)}</b><span>Öffnet am Sonntag</span>${metaHtml(kr.id)}</div><span class="xp">+${kr.xp}</span></div>`);
   $('#vowList').innerHTML=VOWS.map(v=>`<div class="q"><button class="chk ${D.done[v.id]?'on':''}" data-vow="${v.id}" aria-label="${esc(v.n)}">${D.done[v.id]?'✓':''}</button><div class="t"><b>${esc(v.n)}</b><span>${esc(v.d)}</span>${metaHtml(v.id)}</div><span class="xp">+8</span></div>`).join('');
   const sp=D.spaeher||['','',''],spOk=sp.every(x=>x.trim().length>2);
@@ -481,7 +496,7 @@ function renderChronik(){const fn=D.fokusNotes||[];const fe=$('#fokusNotes');if(
   $('#scrList').innerHTML=S.screen.slice(-6).reverse().map(s=>`<div class="mute">${parseKey(s.k).toLocaleDateString('de-DE')}: <b style="color:var(--ink)">${String(s.h).replace('.',',')} h</b> pro Tag ${s.h<=7.3?'· Ziel erreicht':''}</div>`).join('')||'<p class="mute">Noch kein Eintrag.</p>';
   if(chHist.length)$('#chList').innerHTML=chHist.filter(e=>e.ch&&e.k!==TODAY).slice(0,10).map(e=>`<div class="scar"><b>${parseKey(e.k).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})}</b><br><span class="mute">Gut: ${esc(e.ch.c1)}<br>Nicht: ${esc(e.ch.c2)}<br>Morgen anders: ${esc(e.ch.c3)}</span></div>`).join('')||'<p class="mute">Noch keine früheren Einträge.</p>';
 }
-function renderAll(){if(TEST)$('#testDate').textContent=parseKey(TODAY).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});renderTop();renderScene();renderBoss();renderKasse();renderQuests();renderRitter();renderChronik();renderPlan()}
+function renderAll(){if(TEST)$('#testDate').textContent=parseKey(TODAY).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});renderTop();renderScene();renderBoss();renderKasse();renderQuests();renderRitter();renderChronik();renderPlan();renderToday()}
 
 /* ---------- modal ---------- */
 function modal(html){$('#modalBody').innerHTML=html;$('#modal').classList.add('on')}
@@ -511,6 +526,9 @@ document.addEventListener('click',e=>{const ab=e.target.closest('#auIn,#auUp,#au
     else if(ab.id==='auOut'){if(SB)SB.auth.signOut()}else if(ab.id==='expBtn'){const blob=new Blob([JSON.stringify({state:S,day:D},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fallen-knight-sicherung-'+TODAY+'.json';a.click()}return}if(e.target.closest('#testBtn2')){$('#testBtn').click();return}if(e.target.closest('#v-reise #scene')&&!e.target.closest('a')&&!e.target.closest('#bgm')){$('#rStat').scrollIntoView({behavior:'smooth',block:'start'});return}const al=e.target.closest('a#fGoLink');if(al){const s=$('#fTask');FX.task=s?s.value:FX.task;fStartRitual();return}if(e.target.id==='modal'&&!$('#modal [data-prolog]')){closeModal();return}const b=e.target.closest('button');if(!b)return;
   if(b.dataset.v){if(b.dataset.v==='reise'&&$('#v-reise').classList.contains('on')){scrollTo({top:0,behavior:'smooth'});return}document.body.classList.toggle('reise',b.dataset.v==='reise');setTimeout(heroChk,0);document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));$('#v-'+b.dataset.v).classList.add('on');
     document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));scrollTo(0,0);return}
+  if(b.id==='bossFold'){PV.bossOpen=!PV.bossOpen;renderBoss();return}
+  if(b.dataset.goto){document.querySelector('#nav [data-v='+b.dataset.goto+']').click();return}
+  if(b.dataset.splan){editModal('',TODAY);$('#peKind').value='quest';peVis();$('#peQuest').value=b.dataset.splan;document.querySelectorAll('[data-wdc]').forEach(c=>{c.classList.add('on');c.setAttribute('aria-pressed','true')});return}
   if(b.dataset.padd!=null){editModal('',b.dataset.padd||TODAY);return}
   if(b.dataset.pedit){editModal(b.dataset.pedit);return}
   if(b.dataset.pday){dayModal(b.dataset.pday);return}
@@ -730,8 +748,8 @@ function planAction(it){const dn=isDone(it),today=it.d===TODAY;
   if(it.kind==='quest')return today?`<button class="chk ${dn?'on':''}" data-q="${it.ref}" aria-label="${esc(itemTitle(it))}">${dn?'✓':''}</button>`:`<span class="chk ${dn?'on':''}">${dn?'✓':''}</span>`;
   return `<button class="chk ${dn?'on':''}" data-pdone="${it.id}" aria-label="${esc(itemTitle(it))} erledigt">${dn?'✓':''}</button>`}
 function planRow(it,opts={}){const dn=isDone(it);
-  return `<div class="pi ${dn?'dn':''} k-${it.kind}">${planAction(it)}<div class="pt">${it.t?`${it.t}<small>${endT(it.t,it.dur)}</small>`:'<small>offen</small>'}</div>
-  <button class="pb" data-pedit="${it.rec?'r:'+it.rid:it.id}"><b>${esc(itemTitle(it))}</b><span>${KIND[it.kind]}${it.dur?' · '+durTxt(it.dur):''}${it.rec?' · wiederholt sich':''}</span></button></div>`}
+  return `<div class="pi ${dn?'dn':''} k-${it.kind}">${planAction(it)}<div class="pt">${it.t?`${it.t}<small>${endT(it.t,it.dur)}</small>`:`<small>${it.ref==='chronik'?'abends':it.ref==='morgen'?'morgens':'jederzeit'}</small>`}</div>
+  <button class="pb" ${it.soll?'data-goto="quests"':`data-pedit="${it.rec?'r:'+it.rid:it.id}"`}><b>${esc(itemTitle(it))}</b><span>${it.soll?'Kern-Quest · heutiges Soll':KIND[it.kind]}${it.dur?' · '+durTxt(it.dur):''}${it.rec?' · wiederholt sich':''}</span></button></div>`}
 function leftItems(){return P().filter(x=>!x.dropped&&x.d<TODAY&&x.kind!=='quest'&&!isDone(x)).sort((a,b)=>a.d.localeCompare(b.d))}
 function openToday(){return P().filter(x=>!x.dropped&&x.d===TODAY&&x.kind!=='quest'&&!isDone(x))}
 function leftRow(it){return `<div class="pi"><div class="pb" style="cursor:default"><b>${esc(itemTitle(it))}</b><span>${it.d===TODAY?'heute':'geplant für '+parseKey(it.d).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})}</span>
@@ -808,7 +826,7 @@ migrateLog();renderAll();seedPlan();
 if(!S.prolog)prolog();
 if(S.activeFocus)setTimeout(fResume,50);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!TEST&&dkey(new Date(Date.now()-DAYSHIFT))!==REAL&&!S.activeFocus)location.reload()});
-const APPV='6';
+const APPV='7';
 async function checkUpdate(){if(TEST||S.activeFocus||!navigator.onLine)return;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();
   if(j.v&&j.v!==APPV){const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{});
     if(!sessionStorage.getItem('fk_upd_'+j.v)){sessionStorage.setItem('fk_upd_'+j.v,1);location.reload()}}}catch(e){}}

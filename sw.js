@@ -1,5 +1,5 @@
 // Offline-Speicher: App, Bilder und Bibliothek werden auf dem Gerät gesichert.
-const V='fk-v6';
+const V='fk-v7';
 const CORE=['./','index.html','config.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','img/nebel.jpg','img/rast.jpg','img/umarmung.jpg','img/ritter.jpg',
  'supabase.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
