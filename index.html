@@ -132,6 +132,21 @@ body.reise .top{display:none}
 .dots{display:inline-flex;gap:4px}.dots i{width:9px;height:9px;border-radius:50%;border:1px solid #5b6159;display:block}.dots i.d{background:var(--gold);border-color:var(--gold)}.dots i.r{background:#4a5a66;border-color:#4a5a66}.dots i.t{outline:1px solid var(--gold2);outline-offset:1px}
 .ser b{color:var(--gold2);font-weight:600}
 .chk.go{width:auto;padding:0 10px;font-size:13px;color:var(--gold2)}
+.pi{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.pi.dn .pb b{text-decoration:line-through;opacity:.6}
+.pt{flex:none;width:46px;font-variant-numeric:tabular-nums;font-size:14px;line-height:1.2}.pt small{display:block;color:var(--mute);font-size:11px}
+.pb{flex:1;min-width:0;text-align:left;background:none;border:0;color:inherit;padding:0;cursor:pointer}.pb b{display:block;font-weight:600}.pb span{font-size:12px;color:var(--mute)}
+.k-stage .pt{color:var(--gold2)}.k-fokus .pt{color:#9ec3d6}.k-quest .pt{color:var(--ok)}
+.weekgrid{display:grid;gap:8px}@media(min-width:1000px){.weekgrid{grid-template-columns:repeat(7,1fr)}}
+.wd{background:#121915;border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:left;color:inherit;min-height:60px}.wd.today{border-color:var(--gold)}.wd.past{opacity:.75}
+.wdh{font-size:13px;color:var(--mute);margin-bottom:4px}.wdh b{color:var(--ink)}
+.wi{font-size:13px;padding:3px 0 3px 8px;border-left:3px solid #5b6159;margin:3px 0;line-height:1.3}.wi span{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}.wi.dn{opacity:.5;text-decoration:line-through}.wi.empty{border:0;color:var(--mute);padding-left:0}
+.wi.k-stage{border-color:var(--gold)}.wi.k-fokus{border-color:#7aa6bd}.wi.k-quest{border-color:var(--ok)}.wi.k-task{border-color:#c9bfa9}
+.monthgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.mh{font-size:11px;color:var(--mute);text-align:center}
+.md{aspect-ratio:1/1.05;background:#121915;border:1px solid var(--line);border-radius:9px;color:inherit;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;font-size:13px}.md.today{border-color:var(--gold)}.md.past{opacity:.7}
+.md em{font-style:normal;font-size:8px;color:var(--gold2);letter-spacing:.03em}.mdots{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}.mdots i{width:6px;height:6px;border-radius:50%;background:#c9bfa9}.mdots i.k-stage{background:var(--gold)}.mdots i.k-fokus{background:#7aa6bd}.mdots i.k-quest{background:var(--ok)}.mdots i.dn{opacity:.35}
+.wdchips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}.chip{min-width:40px;min-height:38px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit}.chip.on{background:var(--gold);color:#1a130a;border-color:var(--gold)}
+select{width:100%;min-height:44px;background:#0f1512;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px}
+@media(min-width:1000px){#v-plan .card:last-child{grid-column:1/-1}}
 .weekh{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
 .daytype{display:flex;gap:8px;margin-top:8px}
 .daytype button{flex:1;border:1px solid var(--line);background:transparent;border-radius:10px;padding:10px;min-height:44px}
@@ -168,6 +183,15 @@ body.reise .top{display:none}
 .rast i{width:26px;height:26px;border-radius:50%;border:2px solid var(--gold);display:block}
 .rast i.on{background:var(--gold)}
 </style>
+<section id="v-plan" class="view">
+  <div class="card"><h2 id="pDate">Heute</h2><p class="rhythm">Heute geplant</p><div id="planToday"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" data-padd="">+ Planen</button></div></div>
+  <div class="card" id="planLeftCard" style="display:none"><h2>Liegengeblieben</h2><p class="mute">Nicht erledigt. Entscheide: neu einplanen oder bewusst streichen.</p><div id="planLeft"></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><div class="daytype" id="pMode" style="margin:0"><button data-pmode="woche">Woche</button><button data-pmode="monat">Monat</button></div>
+    <div class="row" style="gap:6px;align-items:center"><button class="btn ghost sm" data-poff="-1" aria-label="zurück">‹</button><b id="pRange" style="min-width:120px;text-align:center"></b><button class="btn ghost sm" data-poff="1" aria-label="weiter">›</button></div></div>
+    <p class="small mute" style="margin:8px 0">Tippe auf einen Tag: geplante Aufgaben, erledigte Quests und die Abend-Chronik dieses Tages.</p>
+    <div id="planCal"></div></div>
+</section>
 <section id="v-ritter" class="view">
   <div class="card knightBox">
     <div class="knight" id="knight"></div>
@@ -188,6 +212,7 @@ body.reise .top{display:none}
     <label class="mute" for="c4">Erste Handlung morgen früh</label><input id="c4">
     <div class="row" style="margin-top:12px"><button class="btn" id="chSave">Eintrag festhalten</button><span class="mute" id="chMsg"></span></div>
   </div>
+  <div class="card" id="chOpenCard" style="display:none"><h2>Heute offen geblieben</h2><p class="mute">Was passiert damit? Nichts wandert stillschweigend weiter.</p><div id="chOpen"></div></div>
   <div class="card"><h2>Fokusblöcke heute</h2><div id="fokusNotes"></div></div>
   <div class="card"><h2>Bildschirmzeit</h2><p class="mute">Einmal pro Woche den Tagesschnitt aus der iPhone-Bildschirmzeit eintragen. Ausgang: ca. 10,5 h · Ziel Region I: unter 7,3 h.</p>
     <div class="row"><input id="scrIn" type="number" step="0.1" min="0" placeholder="Stunden pro Tag" style="max-width:180px"><button class="btn ghost" id="scrSave">Eintragen</button></div>
@@ -212,6 +237,7 @@ body.atHero nav button{color:#e9e1cf}body.atHero nav button.on{color:var(--gold2
 <nav id="nav">
   <button data-v="quests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16H5z"/><path d="M8 9l2 2 4-4M8 15h8"/></svg>Quests</button>
   <button data-v="reise" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 19c4-6 7-9 9-9s5 3 9 9"/><circle cx="17" cy="6" r="2"/></svg>Reise</button>
+  <button data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Plan</button>
   <button data-v="ritter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>Ritter</button>
   <button data-v="chronik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h10l3 3v15H6z"/><path d="M9 10h7M9 14h7M9 18h4"/></svg>Chronik</button>
 </nav>
@@ -298,7 +324,7 @@ async function pull(){if(!SB||!USER)return;
     const q=await SB.from('fk_days').select('day,data').eq('user_id',USER.id).order('day',{ascending:false}).limit(14);
     if(q.data)chHist=q.data.map(x=>({k:x.day,ch:x.data&&x.data.ch}));
     lsSet('fk_state',S);lsSet('fk_day_'+TODAY,D);if(dirty||!r.data||!d.data)push();syncLbl('Synchron');
-    migrateLog();renderAll();if(!S.prolog)prolog();if(S.activeFocus&&FX.phase!=='kampf')fResume();
+    migrateLog();renderAll();seedPlan();if(!S.prolog)prolog();if(S.activeFocus&&FX.phase!=='kampf')fResume();
   }catch(e){syncLbl('Offline, lokal gespeichert')}}
 function syncLbl(t){const e=$('#syncState');if(e)e.textContent=t}
 function note(t){$('#saveNote').textContent=t;clearTimeout(note.t);note.t=setTimeout(()=>$('#saveNote').textContent='',2500)}
@@ -455,7 +481,7 @@ function renderChronik(){const fn=D.fokusNotes||[];const fe=$('#fokusNotes');if(
   $('#scrList').innerHTML=S.screen.slice(-6).reverse().map(s=>`<div class="mute">${parseKey(s.k).toLocaleDateString('de-DE')}: <b style="color:var(--ink)">${String(s.h).replace('.',',')} h</b> pro Tag ${s.h<=7.3?'· Ziel erreicht':''}</div>`).join('')||'<p class="mute">Noch kein Eintrag.</p>';
   if(chHist.length)$('#chList').innerHTML=chHist.filter(e=>e.ch&&e.k!==TODAY).slice(0,10).map(e=>`<div class="scar"><b>${parseKey(e.k).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})}</b><br><span class="mute">Gut: ${esc(e.ch.c1)}<br>Nicht: ${esc(e.ch.c2)}<br>Morgen anders: ${esc(e.ch.c3)}</span></div>`).join('')||'<p class="mute">Noch keine früheren Einträge.</p>';
 }
-function renderAll(){if(TEST)$('#testDate').textContent=parseKey(TODAY).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});renderTop();renderScene();renderBoss();renderKasse();renderQuests();renderRitter();renderChronik()}
+function renderAll(){if(TEST)$('#testDate').textContent=parseKey(TODAY).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});renderTop();renderScene();renderBoss();renderKasse();renderQuests();renderRitter();renderChronik();renderPlan()}
 
 /* ---------- modal ---------- */
 function modal(html){$('#modalBody').innerHTML=html;$('#modal').classList.add('on')}
@@ -479,11 +505,26 @@ function fight(){const done=S.stages.length,ratio=done/STAGES.length;
   <p class="mute" id="scarMsg" style="color:var(--gold2)"></p><div class="row"><button class="btn" id="scarSave" disabled style="opacity:.5">Erst Lehrsatz schreiben</button><button class="btn ghost" data-close>Zurück, noch nicht kämpfen</button></div>`)}
 
 /* ---------- events ---------- */
+document.addEventListener('change',e=>{if(e.target.id==='peKind')peVis()});
 document.addEventListener('click',e=>{const ab=e.target.closest('#auIn,#auUp,#auSkip,#auOut,#expBtn');
   if(ab){if(ab.id==='auIn')doAuth('in');else if(ab.id==='auUp')doAuth('up');else if(ab.id==='auSkip'){authUI(false);syncLbl('Nur auf diesem Gerät')}
     else if(ab.id==='auOut'){if(SB)SB.auth.signOut()}else if(ab.id==='expBtn'){const blob=new Blob([JSON.stringify({state:S,day:D},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fallen-knight-sicherung-'+TODAY+'.json';a.click()}return}if(e.target.closest('#testBtn2')){$('#testBtn').click();return}if(e.target.closest('#v-reise #scene')&&!e.target.closest('a')&&!e.target.closest('#bgm')){$('#rStat').scrollIntoView({behavior:'smooth',block:'start'});return}const al=e.target.closest('a#fGoLink');if(al){const s=$('#fTask');FX.task=s?s.value:FX.task;fStartRitual();return}if(e.target.id==='modal'&&!$('#modal [data-prolog]')){closeModal();return}const b=e.target.closest('button');if(!b)return;
   if(b.dataset.v){if(b.dataset.v==='reise'&&$('#v-reise').classList.contains('on')){scrollTo({top:0,behavior:'smooth'});return}document.body.classList.toggle('reise',b.dataset.v==='reise');setTimeout(heroChk,0);document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));$('#v-'+b.dataset.v).classList.add('on');
     document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));scrollTo(0,0);return}
+  if(b.dataset.padd!=null){editModal('',b.dataset.padd||TODAY);return}
+  if(b.dataset.pedit){editModal(b.dataset.pedit);return}
+  if(b.dataset.pday){dayModal(b.dataset.pday);return}
+  if(b.dataset.pmode){PV.mode=b.dataset.pmode;PV.off=0;renderPlan();return}
+  if(b.dataset.poff){PV.off+=+b.dataset.poff;renderPlan();return}
+  if(b.dataset.wdc!=null){b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));return}
+  if(b.id==='peSave'){peSave(b.dataset.pid);return}
+  if(b.id==='peDel'){const id=b.dataset.pid;if(id.startsWith('r:'))S.rec=R().filter(r=>r.id!==id.slice(2));else S.plan=P().filter(x=>x.id!==id);save();closeModal();renderAll();return}
+  if(b.dataset.pdone){const it=P().find(x=>x.id===b.dataset.pdone);if(it){it.done=!it.done;it.doneAt=it.done?Date.now():null;if(it.done)give(5,1,['Bestimmung']);else give(5,1,['Bestimmung'],-1);save();renderAll();if($('#modal').classList.contains('on')&&it.d!==TODAY)dayModal(it.d)}return}
+  if(b.dataset.mv){const it=P().find(x=>x.id===b.dataset.mv);if(!it)return;const to=b.dataset.to;
+    if(to==='drop'){it.dropped=true;save();renderAll();note('Gestrichen');return}
+    if(to==='pick'){modal(`<h2>Neu einplanen</h2><p class="mute">${esc(itemTitle(it))}</p><label class="mute" for="mvD">Tag</label><input id="mvD" type="date" value="${addDays(TODAY,1)}"><label class="mute" for="mvT">Uhrzeit</label><input id="mvT" type="time" value="${it.t||''}"><div class="row" style="margin-top:12px"><button class="btn" data-mvok="${it.id}">Verschieben</button><button class="btn ghost" data-close>Abbrechen</button></div>`);return}
+    it.d=addDays(TODAY,+to);save();renderAll();note('Auf morgen gelegt');return}
+  if(b.dataset.mvok){const it=P().find(x=>x.id===b.dataset.mvok);it.d=$('#mvD').value||addDays(TODAY,1);it.t=$('#mvT').value;save();closeModal();renderAll();note('Verschoben');return}
   if(b.hasAttribute('data-close')){if(b.hasAttribute('data-prolog')){S.prolog=true;save()}closeModal();return}
   if(b.dataset.type){D.type=b.dataset.type;checkWin();save();renderAll();return}
   if(b.dataset.q){const q=[...CORE,...SIDE].find(x=>x.id===b.dataset.q);
@@ -592,7 +633,7 @@ function plUI(){const l=pls(),sel=Math.min(S.plSel||0,l.length-1);
 function stageOf(t){return t&&t.startsWith('Endgegner: ')?STAGES.indexOf(t.slice(11)):-1}
 function smin(i){return Math.round((S.stageMin||{})[i]||0)}
 function bossHP(extra=0,ei=-1){let s=0;BUDGET.forEach((b,i)=>{s+=S.stages.includes(i)?b:Math.min(b,smin(i)+(i===ei?extra:0))});return Math.max(0,1-s/TOTALB)}
-function fokusTasks(){const t=[];STAGES.forEach((s,i)=>{if(!S.stages.includes(i)&&!S.bossResult)t.push('Endgegner: '+s)});
+function fokusTasks(){const t=[];itemsOn(TODAY).filter(x=>(x.kind==='task'||x.kind==='fokus')&&x.title&&!isDone(x)).forEach(x=>t.push(x.title));STAGES.forEach((s,i)=>{if(!S.stages.includes(i)&&!S.bossResult)t.push('Endgegner: '+s)});
   CORE.filter(c=>!D.done[c.id]&&c.id!=='chronik'&&c.id!=='morgen').forEach(c=>t.push(c.n));t.push('Recht lernen','Animation','Akquise / Kunden');return [...new Set(t)]}
 function fOpen(){FX.phase='setup';FX.task=FX.task||fokusTasks()[0]||'';$('#fBg').style.backgroundImage='url(img/nebel.jpg)';$('#fokus').classList.add('on');fRender()}
 function fRender(){const el=$('#fIn');
@@ -664,12 +705,106 @@ document.addEventListener('change',e=>{if(e.target.id==='fPl'){const v=e.target.
 document.addEventListener('keydown',e=>{if(e.target.id==='scene'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('#rStat').scrollIntoView({behavior:'smooth'})}});
 const heroChk=()=>document.body.classList.toggle('atHero',document.body.classList.contains('reise')&&scrollY<innerHeight*.45);addEventListener('scroll',heroChk,{passive:true});
 let rsT=null;addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(renderScene,200)});
+/* ---------- Kalender / Plan ---------- */
+const KIND={task:'Aufgabe',stage:'Etappe des Schattens',fokus:'Fokusblock',quest:'Quest'};
+const WDS=['So','Mo','Di','Mi','Do','Fr','Sa'];
+let PV={mode:'woche',off:0};
+const uid=()=>Math.random().toString(36).slice(2,9);
+function P(){return S.plan||(S.plan=[])}function R(){return S.rec||(S.rec=[])}
+function allQ(){return [...CORE,...SIDE]}
+function itemTitle(it){if(it.kind==='stage')return 'Schatten: '+STAGES[it.ref];if(it.kind==='fokus')return it.title||'Fokusblock';if(it.kind==='quest'){const q=allQ().find(x=>x.id===it.ref);return q?q.n:'Quest'}return it.title||'Aufgabe'}
+function itemsOn(k){const wd=parseKey(k).getDay();
+  const a=P().filter(x=>x.d===k&&!x.dropped).map(x=>({...x}));
+  R().forEach(r=>{if(r.days.includes(wd)&&k>=r.from&&!(r.skip||[]).includes(k))a.push({...r,id:'r:'+r.id+':'+k,rid:r.id,d:k,rec:true})});
+  return a.sort((x,y)=>(x.t||'99').localeCompare(y.t||'99'))}
+function isDone(it){const k=it.d;
+  if(it.kind==='stage')return S.stages.includes(+it.ref)||!!it.done;
+  if(it.kind==='fokus')return it.rec?L('fokus').includes(k):(!!it.done||L('fokus').includes(k));
+  if(it.kind==='quest')return L(it.ref).includes(k);
+  return !!it.done}
+function endT(t,dur){if(!t)return '';const[h,m]=t.split(':').map(Number),e=h*60+m+(+dur||0);return pad(Math.floor(e/60)%24)+':'+pad(e%60)}
+function durTxt(m){m=+m||0;return m>=60?(Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')):m+' min'}
+function planAction(it){const dn=isDone(it),today=it.d===TODAY;
+  if(it.kind==='stage')return dn?`<span class="chk on" aria-label="erledigt">✓</span>`:`<button class="chk go" data-fstage="${it.ref}" aria-label="Etappe im Fokus-Modus kämpfen">Kampf</button>`;
+  if(it.kind==='fokus')return dn?`<span class="chk on" aria-label="erledigt">✓</span>`:(today?`<button class="chk go" data-fokus aria-label="Fokusblock starten">Start</button>`:`<span class="chk" aria-hidden="true"></span>`);
+  if(it.kind==='quest')return today?`<button class="chk ${dn?'on':''}" data-q="${it.ref}" aria-label="${esc(itemTitle(it))}">${dn?'✓':''}</button>`:`<span class="chk ${dn?'on':''}">${dn?'✓':''}</span>`;
+  return `<button class="chk ${dn?'on':''}" data-pdone="${it.id}" aria-label="${esc(itemTitle(it))} erledigt">${dn?'✓':''}</button>`}
+function planRow(it,opts={}){const dn=isDone(it);
+  return `<div class="pi ${dn?'dn':''} k-${it.kind}">${planAction(it)}<div class="pt">${it.t?`${it.t}<small>${endT(it.t,it.dur)}</small>`:'<small>offen</small>'}</div>
+  <button class="pb" data-pedit="${it.rec?'r:'+it.rid:it.id}"><b>${esc(itemTitle(it))}</b><span>${KIND[it.kind]}${it.dur?' · '+durTxt(it.dur):''}${it.rec?' · wiederholt sich':''}</span></button></div>`}
+function leftItems(){return P().filter(x=>!x.dropped&&x.d<TODAY&&x.kind!=='quest'&&!isDone(x)).sort((a,b)=>a.d.localeCompare(b.d))}
+function openToday(){return P().filter(x=>!x.dropped&&x.d===TODAY&&x.kind!=='quest'&&!isDone(x))}
+function leftRow(it){return `<div class="pi"><div class="pb" style="cursor:default"><b>${esc(itemTitle(it))}</b><span>${it.d===TODAY?'heute':'geplant für '+parseKey(it.d).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})}</span>
+  <div class="row" style="margin-top:8px;gap:6px"><button class="btn ghost sm" data-mv="${it.id}" data-to="1">Morgen</button><button class="btn ghost sm" data-mv="${it.id}" data-to="pick">Anderer Tag</button><button class="btn ghost sm" data-mv="${it.id}" data-to="drop">Streichen</button></div></div></div>`}
+function weekStart(off){const d=parseKey(TODAY);const wd=(d.getDay()+6)%7;return addDays(TODAY,-wd+off*7)}
+function renderPlan(){const el=$('#planToday');if(!el)return;
+  const dt=parseKey(TODAY);$('#pDate').textContent=WD[dt.getDay()]+', '+dt.toLocaleDateString('de-DE',{day:'numeric',month:'long'});
+  const t=itemsOn(TODAY);el.innerHTML=t.length?t.map(x=>planRow(x)).join(''):'<p class="mute">Für heute ist nichts geplant. Plane den Tag, bevor er dich plant.</p>';
+  const left=leftItems();$('#planLeftCard').style.display=left.length?'':'none';$('#planLeft').innerHTML=left.map(leftRow).join('');
+  document.querySelectorAll('#pMode button').forEach(b=>b.classList.toggle('on',b.dataset.pmode===PV.mode));
+  const c=$('#planCal');
+  if(PV.mode==='woche'){const s=weekStart(PV.off),e=addDays(s,6);
+    $('#pRange').textContent=parseKey(s).toLocaleDateString('de-DE',{day:'numeric',month:'short'})+' – '+parseKey(e).toLocaleDateString('de-DE',{day:'numeric',month:'short'});
+    let h='';for(let i=0;i<7;i++){const k=addDays(s,i),it=itemsOn(k),d=parseKey(k);
+      h+=`<button class="wd ${k===TODAY?'today':''} ${k<TODAY?'past':''}" data-pday="${k}"><div class="wdh"><b>${WDS[d.getDay()]}</b> ${d.getDate()}.${d.getMonth()+1}.</div>${it.length?it.map(x=>`<div class="wi k-${x.kind} ${isDone(x)?'dn':''}"><span>${x.t||'–'}</span>${esc(itemTitle(x))}</div>`).join(''):'<div class="wi empty">frei</div>'}</button>`}
+    c.className='weekgrid';c.innerHTML=h}
+  else{const base=parseKey(TODAY);base.setDate(1);base.setMonth(base.getMonth()+PV.off);const m=base.getMonth(),y=base.getFullYear();
+    $('#pRange').textContent=base.toLocaleDateString('de-DE',{month:'long',year:'numeric'});
+    const first=dkey(base),lead=(base.getDay()+6)%7;let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<div class="mh">${x}</div>`).join('');
+    for(let i=0;i<lead;i++)h+='<div></div>';
+    for(let k=first;parseKey(k).getMonth()===m;k=addDays(k,1)){const it=itemsOn(k),dn=it.filter(isDone).length,ch=hasCh(k);
+      h+=`<button class="md ${k===TODAY?'today':''} ${k<TODAY?'past':''}" data-pday="${k}" aria-label="${parseKey(k).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}, ${it.length} geplant"><b>${parseKey(k).getDate()}</b><span class="mdots">${it.slice(0,4).map(x=>`<i class="k-${x.kind} ${isDone(x)?'dn':''}"></i>`).join('')}${it.length>4?'+':''}</span>${ch?'<em>Chronik</em>':''}</button>`}
+    c.className='monthgrid';c.innerHTML=h}
+  const ot=$('#chOpen');if(ot){const o=openToday();$('#chOpenCard').style.display=o.length?'':'none';ot.innerHTML=o.map(leftRow).join('')}}
+function hasCh(k){if(k===TODAY)return !!(D.ch&&D.ch.c1);return chHist.some(e=>e.k===k&&e.ch)||!!(lsGet('fk_day_'+k)||{}).ch}
+async function getDay(k){if(k===TODAY)return D;if(TEST&&TDAYS[k])return TDAYS[k];const l=lsGet('fk_day_'+k);
+  if(SB&&USER&&navigator.onLine){try{const r=await SB.from('fk_days').select('data').eq('user_id',USER.id).eq('day',k).maybeSingle();if(r.data)return r.data.data}catch(e){}}
+  return l}
+async function dayModal(k){const d=parseKey(k),it=itemsOn(k);
+  const qs=allQ().concat(VOWS).filter(q=>L(q.id).includes(k));
+  modal(`<h2>${d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</h2>
+   <div>${it.length?it.map(x=>planRow(x)).join(''):'<p class="mute">Nichts geplant.</p>'}</div>
+   <div class="row" style="margin-top:10px"><button class="btn" data-padd="${k}">+ Planen</button><button class="btn ghost" data-close>Schließen</button></div>
+   <h3 style="margin-top:18px">Erledigte Quests</h3><p class="mute">${qs.length?qs.map(q=>esc(q.n)).join(' · '):'Keine.'}</p>
+   <h3 style="margin-top:14px">Abend-Chronik</h3><div id="dmCh" class="mute">Wird geladen …</div>`);
+  const dd=await getDay(k),ch=dd&&dd.ch,e=$('#dmCh');if(!e)return;
+  e.innerHTML=ch&&ch.c1?`<b>Gut:</b> ${esc(ch.c1)}<br><b>Nicht:</b> ${esc(ch.c2)}<br><b>Anders:</b> ${esc(ch.c3)}<br><b>Erste Handlung:</b> ${esc(ch.c4)}`:(k>TODAY?'Liegt in der Zukunft.':'Kein Eintrag.')}
+function editModal(id,day){let it=null,rec=null;
+  if(id&&id.startsWith('r:')){rec=R().find(r=>r.id===id.slice(2));it=rec}else if(id)it=P().find(x=>x.id===id);
+  const v=it||{kind:'task',d:day||TODAY,t:'',dur:60,title:''};const days=rec?rec.days:[];
+  modal(`<h2>${it?'Bearbeiten':'Planen'}</h2>
+  <label class="mute" for="peKind">Art</label><select id="peKind" ${it?'disabled':''}>${Object.entries(KIND).map(([k,n])=>`<option value="${k}" ${v.kind===k?'selected':''}>${n}</option>`).join('')}</select>
+  <div id="peTitleW"><label class="mute" for="peTitle">Was genau?</label><input id="peTitle" value="${esc(v.title||'')}" placeholder="z. B. Recht: Kapitel 3 lernen"></div>
+  <div id="peStageW"><label class="mute" for="peStage">Etappe</label><select id="peStage">${STAGES.map((s,i)=>`<option value="${i}" ${+v.ref===i?'selected':''}>${i+1}. ${esc(s)}${S.stages.includes(i)?' (erledigt)':''}</option>`).join('')}</select></div>
+  <div id="peQuestW"><label class="mute" for="peQuest">Quest</label><select id="peQuest">${allQ().filter(q=>q.id!=='fokus').map(q=>`<option value="${q.id}" ${v.ref===q.id?'selected':''}>${esc(q.n)}</option>`).join('')}</select></div>
+  <div class="row" style="gap:8px;margin-top:4px"><div style="flex:1;min-width:130px" id="peDateW"><label class="mute" for="peDate">Tag</label><input id="peDate" type="date" value="${v.d||v.from||TODAY}"></div>
+   <div style="flex:1;min-width:100px"><label class="mute" for="peTime">Uhrzeit</label><input id="peTime" type="time" value="${v.t||''}"></div>
+   <div style="flex:1;min-width:100px"><label class="mute" for="peDur">Dauer (Min.)</label><input id="peDur" type="number" min="5" step="5" value="${v.dur||60}"></div></div>
+  <div id="peRecW"><label class="mute">Wiederholen an</label><div class="wdchips">${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="chip ${days.includes(d)?'on':''}" data-wdc="${d}" aria-pressed="${days.includes(d)}">${WDS[d]}</button>`).join('')}</div><p class="small mute">Leer lassen = nur einmal an diesem Tag.</p></div>
+  <p class="mute" id="peMsg" style="min-height:1.2em"></p>
+  <div class="row"><button class="btn" id="peSave" data-pid="${esc(id||'')}">Speichern</button>${it?`<button class="btn ghost" id="peDel" data-pid="${esc(id)}">${rec?'Wiederholung löschen':'Löschen'}</button>`:''}<button class="btn ghost" data-close>Abbrechen</button></div>`);
+  peVis()}
+function peVis(){const k=$('#peKind').value;$('#peTitleW').style.display=(k==='task'||k==='fokus')?'':'none';$('#peStageW').style.display=k==='stage'?'':'none';$('#peQuestW').style.display=k==='quest'?'':'none';$('#peRecW').style.display=(k==='quest'||k==='fokus')?'':'none';
+  if(k==='fokus'&&!$('#peTitle').value)$('#peTitle').placeholder='Woran? z. B. Rohschnitt, Recht, Akquise'}
+function peSave(id){const k=$('#peKind').value,days=[...document.querySelectorAll('[data-wdc].on')].map(b=>+b.dataset.wdc);
+  const o={kind:k,t:$('#peTime').value,dur:Math.max(5,+$('#peDur').value||60)};
+  if(k==='task'||k==='fokus')o.title=$('#peTitle').value.trim();if(k==='stage')o.ref=+$('#peStage').value;if(k==='quest')o.ref=$('#peQuest').value;
+  if(k==='task'&&!o.title){$('#peMsg').textContent='Bitte kurz beschreiben, was du machst.';return}
+  const date=$('#peDate').value||TODAY;
+  if(id&&id.startsWith('r:')){const r=R().find(x=>x.id===id.slice(2));Object.assign(r,o,{days:days.length?days:r.days})}
+  else if(days.length&&(k==='quest'||k==='fokus')){if(id){const i=P().findIndex(x=>x.id===id);if(i>=0)P().splice(i,1)}R().push({id:uid(),...o,days,from:date})}
+  else if(id){Object.assign(P().find(x=>x.id===id),o,{d:date})}
+  else P().push({id:uid(),...o,d:date,done:false});
+  save();closeModal();renderAll();note('Eingeplant')}
+async function seedPlan(){if(S.seedV)return;try{const r=await fetch('seed-plan.json',{cache:'no-store'});if(!r.ok)return;const a=await r.json();
+  const have=new Set(P().map(x=>x.id));a.forEach(x=>{if(!have.has(x.id))P().push({...x,done:false})});S.seedV=1;save();renderAll()}catch(e){}}
+
 /* ---------- boot ---------- */
 document.body.classList.add('reise','atHero');
 const ls=lsGet('fk_state');
 if(ls)S={...fresh(),...ls};else{Object.assign(S,{xp:8,gold:3,bossMin:11,focus:{min:11,n:1},regionStart:'2026-12-11',prolog:true})}
 const ld=lsGet('fk_day_'+TODAY);if(ld)D={...D,...ld};
-migrateLog();renderAll();
+migrateLog();renderAll();seedPlan();
 if(!S.prolog)prolog();
 if(S.activeFocus)setTimeout(fResume,50);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!TEST&&dkey(new Date(Date.now()-DAYSHIFT))!==REAL&&!S.activeFocus)location.reload()});

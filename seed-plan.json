@@ -1,0 +1,290 @@
+[
+{
+"id": "cu-01",
+"d": "2026-12-27",
+"kind": "stage",
+"ref": 0,
+"title": "Bins sortieren und Kernsatz aufschreiben",
+"t": "10:00",
+"dur": 30
+},
+{
+"id": "cu-02",
+"d": "2026-12-28",
+"kind": "stage",
+"ref": 1,
+"title": "Sichten, Marker setzen, Sequenz Selects",
+"t": "18:00",
+"dur": 120
+},
+{
+"id": "cu-03",
+"d": "2026-12-29",
+"kind": "stage",
+"ref": 2,
+"title": "Musik festlegen, Rohschnitt Teil 1",
+"t": "18:30",
+"dur": 120
+},
+{
+"id": "cu-04",
+"d": "2026-12-30",
+"kind": "stage",
+"ref": 3,
+"title": "Meilenstein: Rohschnitt läuft komplett durch",
+"t": "18:30",
+"dur": 120
+},
+{
+"id": "cu-05",
+"d": "2026-12-31",
+"t": "11:00",
+"kind": "task",
+"title": "Feinschnitt: Tiefpunkt und Neustart",
+"dur": 180
+},
+{
+"id": "cu-06",
+"d": "2027-01-01",
+"t": "14:00",
+"kind": "stage",
+"ref": 4,
+"title": "Meilenstein: Frischer Blick, kürzen auf 70–80 Sek., Feinschnitt fertig",
+"dur": 210
+},
+{
+"id": "cu-07",
+"d": "2027-01-02",
+"kind": "task",
+"title": "Geräusche anlegen: Atmer, Schlitten, Gewichte, Coach",
+"dur": 120,
+"t": "10:00"
+},
+{
+"id": "cu-08",
+"d": "2027-01-03",
+"kind": "task",
+"title": "Recht: Themenliste erstellen",
+"dur": 45,
+"t": "10:00"
+},
+{
+"id": "cu-09",
+"d": "2027-01-03",
+"t": "14:00",
+"kind": "stage",
+"ref": 5,
+"title": "Meilenstein: Musik-Mischung und Lautheit, Ton fertig",
+"dur": 210
+},
+{
+"id": "cu-10",
+"d": "2027-01-05",
+"t": "19:00",
+"kind": "task",
+"title": "Recht: 1 Thema lernen",
+"dur": 60
+},
+{
+"id": "cu-11",
+"d": "2027-01-06",
+"t": "19:00",
+"kind": "task",
+"title": "Recht: 1 Thema lernen",
+"dur": 60
+},
+{
+"id": "cu-12",
+"d": "2027-01-07",
+"t": "19:00",
+"kind": "task",
+"title": "Recht: 1 Thema lernen",
+"dur": 60
+},
+{
+"id": "cu-13",
+"d": "2027-01-08",
+"kind": "stage",
+"ref": 6,
+"title": "Meilenstein: Grundkorrektur und Look mit benannten Einstellungsebenen, Farbe fertig",
+"t": "10:00",
+"dur": 120
+},
+{
+"id": "cu-14",
+"d": "2027-01-09",
+"t": "14:00",
+"kind": "task",
+"title": "Recht: 1 Thema lernen",
+"dur": 60
+},
+{
+"id": "cu-15",
+"d": "2027-01-09",
+"kind": "stage",
+"ref": 7,
+"title": "Meilenstein: Endkontrolle auf Bildfehler, Export, Video fertig",
+"t": "10:00",
+"dur": 60
+},
+{
+"id": "cu-16",
+"d": "2027-01-10",
+"kind": "task",
+"title": "Recht: 1 Thema lernen",
+"dur": 60,
+"t": "10:00"
+},
+{
+"id": "cu-17",
+"d": "2027-01-12",
+"t": "19:00",
+"kind": "task",
+"title": "Recht: 1 Thema lernen",
+"dur": 60
+},
+{
+"id": "cu-18",
+"d": "2027-01-13",
+"t": "19:00",
+"kind": "task",
+"title": "Recht: 1 Thema lernen",
+"dur": 60
+},
+{
+"id": "cu-19",
+"d": "2027-01-14",
+"t": "19:00",
+"kind": "task",
+"title": "Recht: 1 Thema lernen",
+"dur": 60
+},
+{
+"id": "cu-20",
+"d": "2027-01-15",
+"kind": "task",
+"title": "Animation: Block 1",
+"dur": 150,
+"t": "10:00"
+},
+{
+"id": "cu-21",
+"d": "2027-01-16",
+"kind": "task",
+"title": "Animation: Block 2",
+"dur": 150,
+"t": "10:00"
+},
+{
+"id": "cu-22",
+"d": "2027-01-17",
+"kind": "task",
+"title": "Recht: Fälle üben",
+"dur": 90,
+"t": "10:00"
+},
+{
+"id": "cu-23",
+"d": "2027-01-19",
+"t": "19:00",
+"kind": "task",
+"title": "Recht: 1 Thema lernen",
+"dur": 60
+},
+{
+"id": "cu-24",
+"d": "2027-01-20",
+"t": "19:00",
+"kind": "task",
+"title": "Recht: 1 Thema lernen",
+"dur": 60
+},
+{
+"id": "cu-25",
+"d": "2027-01-21",
+"t": "19:00",
+"kind": "task",
+"title": "Recht: 1 Thema lernen",
+"dur": 60
+},
+{
+"id": "cu-26",
+"d": "2027-01-22",
+"kind": "task",
+"title": "Animation: Block 3",
+"dur": 150,
+"t": "10:00"
+},
+{
+"id": "cu-27",
+"d": "2027-01-23",
+"kind": "task",
+"title": "Recht: Fälle üben",
+"dur": 90,
+"t": "10:00"
+},
+{
+"id": "cu-28",
+"d": "2027-01-24",
+"kind": "task",
+"title": "Meilenstein: Animation Block 4, Animation fertig",
+"dur": 150,
+"t": "10:00"
+},
+{
+"id": "cu-29",
+"d": "2027-01-25",
+"t": "19:00",
+"kind": "task",
+"title": "Meilenstein: Recht-Probeklausur unter Zeitdruck",
+"dur": 120
+},
+{
+"id": "cu-30",
+"d": "2027-01-26",
+"kind": "task",
+"title": "Recht: Wiederholen, was in der Probeklausur gehakt hat",
+"dur": 60,
+"t": "18:30"
+},
+{
+"id": "cu-31",
+"d": "2027-01-27",
+"t": "19:00",
+"kind": "task",
+"title": "Recht: Kurz wiederholen",
+"dur": 30
+},
+{
+"id": "cu-32",
+"d": "2027-01-28",
+"t": "19:00",
+"kind": "task",
+"title": "Recht: Kurz wiederholen",
+"dur": 30
+},
+{
+"id": "cu-33",
+"d": "2027-01-29",
+"kind": "task",
+"title": "Abgabe Imagefilm (Puffer)",
+"dur": 15,
+"t": "10:00"
+},
+{
+"id": "cu-34",
+"d": "2027-01-29",
+"kind": "task",
+"title": "Abgabe Animation (Puffer)",
+"dur": 15,
+"t": "10:00"
+},
+{
+"id": "cu-35",
+"d": "2027-01-30",
+"kind": "task",
+"title": "Video an die Performance Lounge schicken",
+"dur": 15,
+"t": "10:00"
+}
+]
