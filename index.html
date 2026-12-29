@@ -163,10 +163,9 @@ select{width:100%;min-height:44px;background:#0f1512;color:var(--ink);border:1px
   <div class="card">
     <h2 id="qDate">Heute</h2>
     <p class="mute" id="qSoll"></p><p class="small mute" style="margin-top:6px">Häkchen gelten nur für heute. Um 4 Uhr morgens beginnt ein neuer Tag, alles ist wieder offen. Deine Serien und Gesamttage bleiben gespeichert. Verhakt? Einfach nochmal tippen, dann wird es zurückgenommen.</p>
-    <div class="daytype" id="dayType"></div>
     <div class="bar" style="margin-top:12px"><i id="qBar" style="width:0"></i></div>
   </div>
-  <div class="card"><h2>Kern-Quests</h2><p class="rhythm">Täglich · zählen für den Tagessieg</p><div id="coreList"></div></div>
+  <div class="card"><h2>Kern-Quests</h2><p class="rhythm">Jeden Tag Pflicht · zählen für den Tagessieg</p><div id="coreList"></div></div>
   <div class="card"><h2>Schwüre</h2><p class="rhythm">Täglich · abends abhaken, wenn du ihn den ganzen Tag gehalten hast</p><div id="vowList"></div></div>
   <div class="card"><h2>Nebenquests</h2><p class="rhythm">Täglich · freiwillig, geben Erfahrung und bauen Serien auf</p><div id="sideList"></div><div id="weekList"></div></div>
   <div class="card"><h2>Späher-Mission</h2><p class="mute">Recherche zählt nur mit Ergebnis: drei konkrete Ideen (Format, Hook, Schnitt).</p>
@@ -202,7 +201,7 @@ select{width:100%;min-height:44px;background:#0f1512;color:var(--ink);border:1px
   </div>
   <div class="card"><h2>Rüstungssets</h2><p class="mute">Nur komplette Sets. Haltbarkeit sinkt bei Niederlagen; jeder Tagessieg repariert 10 Punkte.</p><div id="sets"></div></div>
   <div class="card"><h2>Rast-Marken</h2><p class="mute">5 pro Jahr, je bis zu 7 Tage. Während der Rast wartet der Gegner.</p><div class="rast" id="rastDots"></div><div id="rastCtl"></div></div>
-  <div class="card"><h2>Konto und Sync</h2><p class="mute">Status: <b id="syncState">…</b> · App-Version 8</p><div class="row"><button class="btn ghost" id="expBtn">Sicherung herunterladen</button><button class="btn ghost" id="auOut">Abmelden</button></div></div>
+  <div class="card"><h2>Konto und Sync</h2><p class="mute">Status: <b id="syncState">…</b> · App-Version 9</p><div class="row"><button class="btn ghost" id="expBtn">Sicherung herunterladen</button><button class="btn ghost" id="auOut">Abmelden</button></div></div>
   <div class="card"><h2>Narben</h2><p class="mute">Jede Niederlage hinterlässt eine Narbe und einen Lehrsatz. Jede Narbe stärkt ein Attribut.</p><div id="scars"></div></div>
 </section>
 
@@ -269,11 +268,11 @@ const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samst
 
 const ATTR=['Körper','Geist','Ruhe','Energie','Verbindung','Bestimmung','Leidenschaft','Handwerk'];
 const CORE=[
- {id:'morgen',n:'Morgenanker',d:'Wecker außer Reichweite, kein Handy bis nach dem Frühstück',xp:15,g:5,a:['Energie','Bestimmung'],pflicht:true},
- {id:'training',n:'Training',d:'Wiedereinstieg: Lauf oder Gym, ruhig aufbauen',xp:25,g:8,a:['Körper','Energie'],pflicht:false},
- {id:'kunde',n:'Kunden-Quest',d:'Eine Akquise-Handlung: Anschreiben, Anruf, Angebot',xp:25,g:8,a:['Bestimmung','Handwerk'],pflicht:true},
- {id:'fokus',n:'Fokusblock',d:'Nur über den Fokus-Modus: mindestens 45 Minuten am Stück. Wird dann von selbst abgehakt',xp:20,g:6,a:['Geist','Handwerk'],pflicht:false},
- {id:'chronik',n:'Abend-Chronik',d:'Wird abgehakt, sobald du den Eintrag auf der Seite Chronik speicherst',xp:15,g:5,a:['Geist','Ruhe'],pflicht:true,auto:true}];
+ {id:'morgen',n:'Morgenanker',d:'Wecker außer Reichweite, kein Handy bis nach dem Frühstück',xp:15,g:5,a:['Energie','Bestimmung']},
+ {id:'training',n:'Training',d:'Lauf oder Gym',xp:25,g:8,a:['Körper','Energie']},
+ {id:'kunde',n:'Kunden-Quest',d:'Eine Akquise-Handlung: Anschreiben, Anruf, Angebot',xp:25,g:8,a:['Bestimmung','Handwerk']},
+ {id:'fokus',n:'Fokusblock',d:'Nur über den Fokus-Modus: mindestens 45 Minuten am Stück. Wird dann von selbst abgehakt',xp:20,g:6,a:['Geist','Handwerk']},
+ {id:'chronik',n:'Abend-Chronik',d:'Wird abgehakt, sobald du den Eintrag auf der Seite Chronik speicherst',xp:15,g:5,a:['Geist','Ruhe'],auto:true}];
 const SIDE=[
  {id:'medi',n:'Meditation',xp:6,g:2,a:['Ruhe']},{id:'lesen',n:'Lesen',xp:6,g:2,a:['Geist']},
  {id:'dehnen',n:'Dehnen & Stabilisation',xp:6,g:2,a:['Körper']},{id:'supp',n:'Supplements',xp:3,g:1,a:['Körper']},
@@ -301,8 +300,7 @@ const lvlStart=l=>60*(l-1)**2;
 const rastActive=()=>S.rast.some(r=>TODAY>=r.from&&TODAY<=addDays(r.from,6));
 const rastDays=()=>S.rast.reduce((s,r)=>{const end=addDays(r.from,6);const upto=TODAY<end?TODAY:end;return s+Math.max(0,diffDays(r.from,upto)+1)},0);
 const bossDate=()=>addDays(BOSS.date,rastDays());
-const dayType=()=>D.type||((()=>{const w=parseKey(TODAY).getDay();return(w>=1&&w<=4)?'pflicht':'frei'})());
-const sollList=()=>dayType()==='pflicht'?CORE.filter(c=>c.pflicht):CORE;
+const sollList=()=>CORE; // alle Kern-Quests, jeden Tag
 
 /* ---------- storage + sync (Supabase) ---------- */
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
@@ -344,9 +342,9 @@ window.addEventListener('online',()=>{if(lsGet('fk_dirty'))push()});
 function give(xp,g,attrs,sign=1){const before=lvlOf(S.xp);S.xp=Math.max(0,S.xp+sign*xp);S.gold=Math.max(0,S.gold+sign*g);
   (attrs||[]).forEach(a=>S.attr[a]=Math.max(0,(S.attr[a]||0)+sign*Math.round(xp/attrs.length)));
   const after=lvlOf(S.xp);if(after>before)modal(`<h2>Stufe ${after}</h2><p class="mute">Der Ritter ist stärker geworden. Neue Rüstungssets werden mit steigender Stufe erreichbar.</p><button class="btn" data-close>Weiter</button>`)}
-function checkWin(){if(D.won)return;const all=sollList().every(c=>D.done[c.id]);if(!all)return;
+function checkWin(){if(D.won)return;const sl=sollList();if(!sl.length||!sl.every(c=>D.done[c.id]))return;
   D.won=true;give(20,10,['Bestimmung']);S.dur=Math.min(100,S.dur+10);
-  const y=addDays(TODAY,-1);S.marsch=(S.lastWin===y||S.lastWin===TODAY||rastCovers(y))?S.marsch+1:1;S.lastWin=TODAY;
+  let y=addDays(TODAY,-1);while(y!==S.lastWin&&rastCovers(y))y=addDays(y,-1);S.marsch=(S.lastWin===y||S.lastWin===TODAY)?S.marsch+1:1;S.lastWin=TODAY;
   note('Tagessieg · +20 Erfahrung')}
 function rastCovers(k){return S.rast.some(r=>k>=r.from&&k<=addDays(r.from,6))}
 /* ---------- Gewohnheits-Protokoll: jede Quest merkt sich, an welchen Tagen sie erledigt wurde ---------- */
@@ -354,13 +352,14 @@ function L(id){if(!S.log)S.log={};return S.log[id]||(S.log[id]=[])}
 function logSet(id,k,on){const a=L(id),i=a.indexOf(k);if(on&&i<0){a.push(k);a.sort()}else if(!on&&i>=0)a.splice(i,1)}
 function mark(id,on){D.done[id]=on;logSet(id,TODAY,on)}
 function isWeekly(id){return id==='kriegsrat'}
+const skipDay=(id,k)=>!isWeekly(id)&&rastCovers(k);
 function streakOf(id){const a=new Set(L(id)),step=isWeekly(id)?7:1;let k=TODAY,n=0;
   if(!a.has(k)){k=addDays(k,-step);}
-  while(a.has(k)||(!isWeekly(id)&&rastCovers(k)&&n>0)){if(a.has(k))n++;k=addDays(k,-step);if(n>2000)break}
+  while(a.has(k)||skipDay(id,k)){if(a.has(k))n++;k=addDays(k,-step);if(n>2000)break}
   return n}
 function totalOf(id){return L(id).length}
 function bestOf(id){const a=[...L(id)].sort();let b=0,c=0,prev=null;const step=isWeekly(id)?7:1;
-  a.forEach(k=>{c=(prev&&addDays(prev,step)===k)?c+1:1;b=Math.max(b,c);prev=k});return b}
+  a.forEach(k=>{let e=prev&&addDays(prev,step);while(e&&e<k&&skipDay(id,e))e=addDays(e,1);c=e===k?c+1:1;b=Math.max(b,c);prev=k});return b}
 function metaHtml(id){const a=new Set(L(id)),s=streakOf(id),t=totalOf(id),b=bestOf(id);
   if(isWeekly(id))return `<div class="meta"><span class="ser">${s?`Serie <b>${s} ${s===1?'Woche':'Wochen'}</b>`:'Noch keine Serie'}</span><span>gesamt ${t}×</span></div>`;
   let d='';for(let i=6;i>=0;i--){const k=addDays(TODAY,-i);d+=`<i class="${a.has(k)?'d':rastCovers(k)?'r':''} ${i===0?'t':''}" title="${parseKey(k).toLocaleDateString('de-DE',{weekday:'short',day:'numeric'})}"></i>`}
@@ -443,9 +442,9 @@ function renderBoss(){
 }
 function renderToday(){const el=$('#todayCard');if(!el)return;const dt=parseKey(TODAY);
   const items=itemsOn(TODAY),inPlan=new Set(items.filter(x=>x.kind==='quest').map(x=>x.ref));if(items.some(x=>x.kind==='fokus'))inPlan.add('fokus');
-  const sl=sollList(),extra=CORE.filter(c=>!inPlan.has(c.id)).map(c=>({kind:c.id==='fokus'?'fokus':'quest',ref:c.id,d:TODAY,t:'',id:'soll-'+c.id,soll:true,bonus:!sl.includes(c),title:c.n}));
+  const extra=CORE.filter(c=>!inPlan.has(c.id)).map(c=>({kind:c.id==='fokus'?'fokus':'quest',ref:c.id,d:TODAY,t:'',id:'soll-'+c.id,soll:true,title:c.n}));
   const vows=VOWS.map(v=>({vow:v}));
-  const all=[...items,...extra.filter(x=>!x.bonus),...extra.filter(x=>x.bonus)],dn=all.filter(isDone).length+VOWS.filter(v=>D.done[v.id]).length,tot=all.length+VOWS.length;
+  const all=[...items,...extra],dn=all.filter(isDone).length+VOWS.filter(v=>D.done[v.id]).length,tot=all.length+VOWS.length;
   const sideN=SIDE.filter(s=>!s.sonntag&&!inPlan.has(s.id)).length;
   el.innerHTML=`<div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Heute</h2><span class="mute">${WD[dt.getDay()]}, ${dt.toLocaleDateString('de-DE',{day:'numeric',month:'long'})}</span></div>
   <p class="mute" style="margin:4px 0 8px">${dn} von ${tot} erledigt${D.won?' · Tagessieg':''}</p><div class="bar" style="height:6px;margin-bottom:6px"><i style="width:${tot?dn/tot*100:0}%"></i></div>
@@ -465,10 +464,9 @@ function qRow(q,on,extra=''){const btn=(q.id==='fokus'&&!on)?`<button class="chk
   return `<div class="q">${btn}<div class="t"><b>${esc(q.n)}</b>${q.d?`<span>${esc(q.d)}</span>`:''}${extra}${metaHtml(q.id)}</div><span class="xp">+${q.xp}</span></div>`}
 function renderQuests(){const dt=parseKey(TODAY);
   $('#qDate').textContent=WD[dt.getDay()]+', '+dt.toLocaleDateString('de-DE',{day:'numeric',month:'long'});
-  const t=dayType();$('#qSoll').textContent=(t==='pflicht'?'Pflichttag: kleines Soll (Morgenanker, Kunden-Quest, Chronik). Alles Weitere ist Bonus.':'Freier Tag: volles Soll aus allen fünf Kern-Quests.')+(D.won?' Tagessieg erreicht.':'');
-  $('#dayType').innerHTML=`<button data-type="pflicht" class="${t==='pflicht'?'on':''}">Pflichttag</button><button data-type="frei" class="${t==='frei'?'on':''}">Freier Tag / Urlaub</button>`;
+  $('#qSoll').textContent='Alle fünf Kern-Quests sind jeden Tag Pflicht, auch am Wochenende.'+(D.won?' Tagessieg erreicht.':'');
   const soll=sollList(),n=soll.filter(c=>D.done[c.id]).length;$('#qBar').style.width=(n/soll.length*100)+'%';
-  $('#coreList').innerHTML=CORE.map(c=>qRow(c,D.done[c.id],soll.includes(c)?'':'<span> · heute Bonus</span>')).join('');
+  $('#coreList').innerHTML=CORE.map(c=>qRow(c,D.done[c.id])).join('');
   const sun=dt.getDay()===0;const recQ=new Set(R().filter(r=>r.kind==='quest').map(r=>r.ref));$('#sideList').innerHTML=SIDE.filter(s=>!s.sonntag).map(s=>qRow(s,D.done[s.id],recQ.has(s.id)?'<span class="fixed"> · fest eingeplant, steht auf der Reise-Seite</span>':`<button class="lnk" data-splan="${s.id}" style="display:block;margin-top:2px">fest einplanen</button>`)).join('');
   const kr=SIDE.find(s=>s.sonntag);$('#weekList').innerHTML=`<p class="rhythm weekh">Wöchentlich</p>`+(sun?qRow(kr,D.done[kr.id]):`<div class="q" style="opacity:.6"><span class="chk" aria-hidden="true"></span><div class="t"><b>${esc(kr.n)}</b><span>Öffnet am Sonntag</span>${metaHtml(kr.id)}</div><span class="xp">+${kr.xp}</span></div>`);
   $('#vowList').innerHTML=VOWS.map(v=>`<div class="q"><button class="chk ${D.done[v.id]?'on':''}" data-vow="${v.id}" aria-label="${esc(v.n)}">${D.done[v.id]?'✓':''}</button><div class="t"><b>${esc(v.n)}</b><span>${esc(v.d)}</span>${metaHtml(v.id)}</div><span class="xp">+8</span></div>`).join('');
@@ -544,7 +542,6 @@ document.addEventListener('click',e=>{const ab=e.target.closest('#auIn,#auUp,#au
     it.d=addDays(TODAY,+to);save();renderAll();note('Auf morgen gelegt');return}
   if(b.dataset.mvok){const it=P().find(x=>x.id===b.dataset.mvok);it.d=$('#mvD').value||addDays(TODAY,1);it.t=$('#mvT').value;save();closeModal();renderAll();note('Verschoben');return}
   if(b.hasAttribute('data-close')){if(b.hasAttribute('data-prolog')){S.prolog=true;save()}closeModal();return}
-  if(b.dataset.type){D.type=b.dataset.type;checkWin();save();renderAll();return}
   if(b.dataset.q){const q=[...CORE,...SIDE].find(x=>x.id===b.dataset.q);
     if(q.auto&&!D.done[q.id]){if(!(D.ch&&D.ch.c1)){document.querySelector('nav [data-v=chronik]').click();note('Erst den Eintrag schreiben');return}}
     if(q.id==='fokus'){if(!D.done.fokus){fOpen();return}note('Der Fokusblock kommt aus dem Fokus-Modus und bleibt für heute stehen');return}
@@ -749,7 +746,7 @@ function planAction(it){const dn=isDone(it),today=it.d===TODAY;
   return `<button class="chk ${dn?'on':''}" data-pdone="${it.id}" aria-label="${esc(itemTitle(it))} erledigt">${dn?'✓':''}</button>`}
 function planRow(it,opts={}){const dn=isDone(it);
   return `<div class="pi ${dn?'dn':''} k-${it.kind}">${planAction(it)}<div class="pt">${it.t?`${it.t}<small>${endT(it.t,it.dur)}</small>`:`<small>${it.ref==='chronik'?'abends':it.ref==='morgen'?'morgens':'jederzeit'}</small>`}</div>
-  <button class="pb" ${it.soll?'data-goto="quests"':`data-pedit="${it.rec?'r:'+it.rid:it.id}"`}><b>${esc(itemTitle(it))}</b><span>${it.soll?(it.bonus?'Kern-Quest · heute Bonus':'Kern-Quest · heutiges Soll'):KIND[it.kind]}${it.dur?' · '+durTxt(it.dur):''}${it.rec?' · wiederholt sich':''}</span></button></div>`}
+  <button class="pb" ${it.soll?'data-goto="quests"':`data-pedit="${it.rec?'r:'+it.rid:it.id}"`}><b>${esc(itemTitle(it))}</b><span>${it.soll?'Kern-Quest · Pflicht':KIND[it.kind]}${it.dur?' · '+durTxt(it.dur):''}${it.rec?' · wiederholt sich':''}</span></button></div>`}
 function leftItems(){return P().filter(x=>!x.dropped&&x.d<TODAY&&x.kind!=='quest'&&!isDone(x)).sort((a,b)=>a.d.localeCompare(b.d))}
 function openToday(){return P().filter(x=>!x.dropped&&x.d===TODAY&&x.kind!=='quest'&&!isDone(x))}
 function leftRow(it){return `<div class="pi"><div class="pb" style="cursor:default"><b>${esc(itemTitle(it))}</b><span>${it.d===TODAY?'heute':'geplant für '+parseKey(it.d).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})}</span>
@@ -826,7 +823,7 @@ migrateLog();renderAll();seedPlan();
 if(!S.prolog)prolog();
 if(S.activeFocus)setTimeout(fResume,50);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!TEST&&dkey(new Date(Date.now()-DAYSHIFT))!==REAL&&!S.activeFocus)location.reload()});
-const APPV='8';
+const APPV='9';
 async function checkUpdate(){if(TEST||S.activeFocus||!navigator.onLine)return;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();
   if(j.v&&j.v!==APPV){const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{});
     if(!sessionStorage.getItem('fk_upd_'+j.v)){sessionStorage.setItem('fk_upd_'+j.v,1);location.reload()}}}catch(e){}}
