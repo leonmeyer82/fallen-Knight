@@ -15,7 +15,7 @@ const EX=[
  ablauf:['In die tiefe Hocke gehen, Füße komplett auf dem Boden.','Position eine Minute halten.','Zwischendurch das Gewicht mal mehr aufs rechte, mal mehr aufs linke Bein geben.'],
  achte:['Oberkörper und Wirbelsäule gerade lassen.','Fersen bleiben am Boden.'],
  leichter:'Fersen kommen hoch? Halte dich irgendwo fest, bis du die Position halten kannst.',
- zone:[['L1',1],['L1',0]],mat:640,
+ zone:[['L1',1],['L1',0]],mat:633,
  frames:[{H:[655,205],T:[[612,280],[530,375],[492,500]],L2:[[492,500],[715,425],[590,605],[690,628]],L1:[[492,500],[685,440],[560,610],[665,632]],A1:[[600,305],[680,400],[800,385]]}]},
 {id:'hueftrotation',name:'Hüftrotation im Sitzen',video:'2:11',art:'bewegung',sek:60,tempo:1.6,
  video1:['Hüftmobilität','Hüftrotation'],dazu:['Innen- und Außenrotatoren der Hüfte','Gesäß'],
@@ -31,7 +31,7 @@ const EX=[
  wofuer:'Dehnt Schienbeine und Fußrücken und bewegt das Knie in die volle Beugung.',
  ablauf:['Auf die Schienbeine setzen, Fußrücken flach auf dem Boden.','Eine Minute sitzen bleiben.','Gewicht ab und zu leicht nach rechts oder links verlagern, ganz vorsichtig auch etwas nach hinten. Danach zurück in die Grundposition.'],
  achte:['Füße gerade und parallel nebeneinander, nicht überkreuzt.','Entspannt atmen, nicht verkrampfen.'],
- zone:[['L1',1],['L1',2]],mat:625,
+ zone:[['L1',1],['L1',2]],mat:620,
  frames:[{H:[580,190],T:[[550,265],[508,390],[500,520]],L1:[[500,530],[700,580],[490,600],[405,606]],A1:[[545,295],[595,415],[690,515]]}]},
 {id:'zehensitz',name:'Zehensitz',video:'5:10',art:'halten',sek:60,
  video1:['Fußmuskulatur','Sehnen und Bänder im Fuß','Zehen'],dazu:['Plantarfaszie','Zehenbeuger'],
@@ -39,8 +39,8 @@ const EX=[
  ablauf:['Aus dem Fersensitz die Zehen aufstellen.','Auf die Fersen setzen und das Gewicht auf die Zehen verlagern.','Eine Minute halten.'],
  achte:['Eine Minute kann hier heftig sein.','Entspannt weiteratmen.'],
  leichter:'Zu viel Druck? 1 bis 2 Sekunden Gewicht rausnehmen, dann wieder rein.',
- zone:[['L1',2],['L1',3]],mat:625,
- frames:[{H:[635,150],T:[[590,228],[540,340],[520,465]],L1:[[520,475],[690,590],[490,535],[470,604],[525,612]],A1:[[582,258],[620,385],[672,510]]}]},
+ zone:[['L1',2],['L1',3]],mat:615,
+ frames:[{H:[635,150],T:[[590,228],[540,340],[520,465]],L1:[[520,475],[690,590],[490,547],[472,616],[525,622]],A1:[[582,258],[620,385],[672,510]]}]},
 {id:'fusskreisen',name:'Füße kreisen und strecken',video:'6:32',art:'wdh',wdh:15,takt:1.7,
  teile:['Kreisen, eine Richtung','Kreisen, andere Richtung','Anziehen und ausstrecken'],
  video1:['Fußgelenke'],dazu:['Wade','Schienbeinmuskel'],
@@ -69,7 +69,7 @@ const EX=[
  wofuer:'Dehnt Gesäß, hintere Kette und Hüfte.',
  ablauf:['Ein Bein angewinkelt nach vorne legen.','Hinteres Bein komplett strecken.','Gewicht auf das vordere Bein verlagern, Oberkörper ablegen.','Eine Minute pro Seite.'],
  achte:['Komplett loslassen, nicht verkrampfen.','Entspannt atmen.'],
- zone:[['L1',0],['T',1]],mat:640,
+ zone:[['L1',0],['T',1]],mat:635,
  frames:[{H:[985,530],T:[[925,470],[800,400],[690,500]],L2:[[690,515],[495,575],[310,600],[235,618]],L1:[[690,520],[905,590],[755,608],[820,622]],A1:[[905,490],[950,615],[1060,612]]}]},
 {id:'hueftbeuger',name:'Hüftbeuger im Ausfallschritt',video:'13:13',art:'halten',sek:60,seiten:2,
  video1:['Hüftbeuger'],dazu:['vorderer Oberschenkel'],
@@ -78,14 +78,14 @@ const EX=[
  achte:['Oberkörper gerade.','Vernünftig weiteratmen.'],
  leichter:'Eine Minute zu lang? Kurz Druck rausnehmen, warten, wieder in die Dehnung.',
  zone:[['L1',0]],mat:602,
- frames:[{H:[735,110],T:[[690,185],[655,300],[640,415]],L2:[[640,415],[825,385],[790,580],[875,592]],A2:[[715,215],[780,310],[835,375]],L1:[[640,425],[495,585],[390,560],[330,545]],A1:[[655,215],[560,310],[620,410]]}]},
+ frames:[{H:[735,110],T:[[690,185],[655,300],[640,415]],L2:[[640,415],[825,385],[790,580],[875,592]],A2:[[715,215],[780,310],[835,375]],L1:[[640,425],[495,585],[385,590],[325,602]],A1:[[655,215],[560,310],[620,410]]}]},
 {id:'seitbeuge',name:'Seitbeuge mit gestrecktem Bein',video:'15:45',art:'halten',sek:60,seiten:2,
  video1:['Oberschenkelinnenseite','hintere Kette'],dazu:['seitlicher Rumpf','Latissimus'],
  wofuer:'Kombiniert die Innenseite des Beins mit der Körperseite.',
  ablauf:['Auf einem Knie aufrichten, das andere Bein zur Seite strecken.','Oberkörper in Richtung des gestreckten Beins neigen.','Den oberen Arm mitnehmen und dich reinlehnen.','Eine Minute pro Seite.'],
  achte:['Fuß zeigt parallel zum Körper, also nach vorne.','Hüfte bleibt vorne und sinkt nicht nach hinten ab.','Rumpf stabil.','Bein komplett durchgestreckt.'],
  leichter:'Zu viel Druck? Ab und zu kurz rausnehmen, dann wieder reinhängen.',
- zone:[['L2',0],['L2',1]],mat:620,ansicht:'von vorne',
+ zone:[['L2',0],['L2',1]],mat:615,ansicht:'von vorne',
  frames:[{H:[700,120],B:[[560,180],[690,235],[605,410],[495,405]],L1:[[505,410],[465,590],[525,560]],L2:[[600,415],[755,500],[905,585],[950,602]],A1:[[560,180],[570,50],[700,15]],A2:[[690,235],[750,330],[630,390]]}]},
 {id:'rueckenrotation',name:'Rückenrotation im Liegen',video:'18:00',art:'bewegung',sek:60,tempo:1.8,
  video1:['Wirbelsäule','unterer Rücken'],dazu:['schräger Rumpf','Brust','Gesäß'],
@@ -102,7 +102,7 @@ const EX=[
  wofuer:'Bewegt die Wirbelsäule im Wechsel rund und lang.',
  ablauf:['Vierfüßler, Hände und Knie schulterbreit.','Katzenbuckel: Kinn an die Brust, Rücken rund, alles zusammenziehen.','Mit der Bewegung ausatmen und in die Hängebrücke gehen: Gesäß rausstrecken, nach oben schauen.','Eine Minute im Wechsel.'],
  achte:['Jede Position 2 bis 3 Sekunden halten.','Dazwischen locker lassen und langsam bewegen.'],
- zone:[['T',0],['T',1]],mat:632,
+ zone:[['T',0],['T',1]],mat:627,
  frames:[{...katze,H:[505,430],T:[[555,345],[660,265],[787,360]]},{...katze,H:[490,235],T:[[555,325],[665,400],[787,350]]}]},
 {id:'wade',name:'Wade im Stütz',video:'20:50',art:'halten',sek:30,seiten:2,
  video1:['Wade','Achillessehne'],dazu:[],
@@ -110,22 +110,22 @@ const EX=[
  ablauf:['Aus dem Stütz die Hüfte hoch.','Gewicht auf eine Wade verlagern, das andere Bein liegt locker darüber.','30 Sekunden pro Seite.'],
  achte:['Bein komplett durchgestreckt.','Ein Ziehen in der Wade heißt: richtiger Muskel.'],
  leichter:'Zu schwer? Mach die Übung an der Wand.',
- zone:[['L1',1]],mat:640,
- frames:[{H:[478,455],T:[[532,365],[640,255],[765,235]],L2:[[765,245],[895,385],[985,490],[930,545]],L1:[[765,245],[850,410],[935,585],[860,618]],A1:[[540,378],[490,495],[430,612],[395,618]]}]},
+ zone:[['L1',1]],mat:627,
+ frames:[{H:[478,455],T:[[532,365],[640,255],[765,235]],L2:[[765,245],[895,385],[985,490],[930,545]],L1:[[765,245],[850,410],[935,592],[860,620]],A1:[[540,378],[490,495],[430,612],[395,618]]}]},
 {id:'beinheben',name:'Hinteres Bein anheben (90/90)',video:'22:06',art:'wdh',wdh:15,takt:1.9,seiten:2,
  video1:['Hüfte','Gesäß'],dazu:['Innenrotatoren der Hüfte'],
  wofuer:'Bringt mehr Beweglichkeit in eine feste Hüfte. Die Hüfte arbeitet hier aktiv.',
  ablauf:['In die Endposition der Hüftrotation gehen: vorderes und hinteres Bein je etwa 90 Grad.','Aufrichten und mit dem Arm abstützen.','Das hintere Bein immer wieder leicht anheben.','15 Wiederholungen pro Seite.'],
  achte:['Der Weg ist klein, wenige Zentimeter reichen.','Eine Dehnung an der Knieinnenseite kannst du schon beim Reinsetzen spüren.','Mal klappt es besser, mal schlechter. Dranbleiben und reinfühlen.'],
- zone:[['L1',0],['L1',1]],mat:690,
- frames:[0,1].map(u=>({H:[765,275],T:[[715,350],[655,440],[625,540]],L2:[[640,545],[800,520],[845,610],[925,632]],L1:[[625,545],[720,655],[500,660-u*42],[410,684-u*62]],A1:[[700,385],[690,490],[752,600]]}))},
+ zone:[['L1',0],['L1',1]],mat:682,
+ frames:[0,1].map(u=>({H:[765,275],T:[[715,350],[655,440],[625,540]],L2:[[640,545],[800,520],[838,655],[920,668]],L1:[[625,545],[720,655],[500,660-u*42],[410,684-u*62]],A1:[[700,385],[690,490],[752,600]]}))},
 {id:'wand',name:'Couch-Stretch an der Wand',video:'24:03',art:'halten',sek:30,seiten:2,wand:1,
  video1:['vorderer Oberschenkel','Hüftbeuger','Knie'],dazu:['Quadrizeps, besonders der Rectus femoris'],
  wofuer:'Dehnt die ganze Vorderseite des Oberschenkels bis zum Hüftbeuger.',
  ablauf:['Knie ganz an die Wand stellen, Schienbein an der Wand, Fuß zeigt nach oben.','Anderen Fuß vorne aufstellen.','Langsam aufrichten.','Mindestens 30 Sekunden pro Seite halten.'],
  achte:['Ziel: Die Schultern berühren irgendwann die Wand.','Langsam herantasten.','Etwas zum Festhalten in der Nähe hilft.','Brust raus, gerade bleiben, ruhig atmen.'],
  leichter:'Kommst du noch nicht hoch? Bleib vornübergebeugt mit den Händen am Boden. Die Spannung an Oberschenkel und Hüftbeuger ist auch da.',
- zone:[['L1',0]],mat:690,wandX:975,
+ zone:[['L1',0]],mat:685,wandX:975,
  frames:[{H:[815,110],T:[[850,190],[845,320],[815,450]],L2:[[810,455],[590,440],[575,660],[490,675]],L1:[[815,460],[935,655],[950,470],[955,385]],A1:[[850,220],[775,330],[690,420]]}],
  leichtPose:{H:[555,395],T:[[620,415],[730,390],[830,480]],L2:[[820,485],[600,500],[575,660],[490,675]],L1:[[830,490],[935,655],[950,470],[955,385]],A1:[[630,435],[665,560],[660,670]]}}
 ];
@@ -141,7 +141,7 @@ const BG='#e8e2d6',ZONE='#dc4a26',HAUT='#c98d66',FERN='#b0794f',HEMD='#6a849c',H
 const MASS={k:1.12,arm:1.14,hose:1};
 function teile(p,dir,m,sym){const k=m.k,mm=(a,b)=>a.map((x,i)=>(x+b[i])/2),fo=(P,n,a,b)=>sym?form(P,()=>[0,1],mm(a,b),mm(a,b)):form(P,n,a,b);
  const bein=(l)=>{const hs=m.hose?1.14:1,wk=m.hose?[1.1,1.08,1.05,1.12,1.32,1.22]:[1,1,1,1,1,1];const gerade=Math.abs(dot([-(l[1][1]-l[0][1]),l[1][0]-l[0][0]],sub(l[2],l[0])))/len(sub(l[1],l[0]))<25,q=gerade?[l[0][0]-dir*200,l[0][1]]:l[2],vorn=nTo(l[0],l[1],q,-1),hint=nTo(l[1],l[2],gerade?[l[1][0]-dir*200,l[1][1]]:l[0],1);
-  return {o:fo(L(l[0],l[1],6),vorn,[27,33,34,31,25,19].map(x=>x*k*hs),[31,32,29,25,21,18].map(x=>x*k*hs)),u:fo(L(l[1],l[2],6),hint,[17,25,27,20,13,11].map((x,i)=>x*k*wk[i]),[19,17,15,14,12,11].map((x,i)=>x*k*wk[i])),
+  return {o:fo(L(l[0],l[1],6),vorn,[27,33,34,31,25,19].map(x=>x*k*hs),[31,32,29,25,21,18].map(x=>x*k*hs)),u:fo(L(l[1],mix(l[1],l[2],.86),6),hint,[17,25,27,20,13,11].map((x,i)=>x*k*wk[i]),[19,17,15,14,12,11].map((x,i)=>x*k*wk[i])),
    f:form(l.length>4?l.slice(2):L(l[2],l[3]||mix(l[1],l[2],1.35),4),()=>[0,-1],(l.length>4?[11,12,8]:[12,14,11,7]),(l.length>4?[11,12,8]:[12,11,9,7])),knie:l[1],kn:vorn()}};
  const arm=(a)=>{const k=m.k*(m.arm||1);const bz=nTo(a[0],a[1],a[2],1),ua=nTo(a[1],a[2],a[0],1);return {o:fo(L(a[0],a[1],6),bz,[20,18,23,22,16,13].map(x=>x*k),[20,22,21,18,15,13].map(x=>x*k)),u:fo(L(a[1],a[2],6),ua,[14,19,18,14,11,9].map(x=>x*k),[13,15,14,12,10,9].map(x=>x*k)),h:form(L(a[2],mix(a[1],a[2],1.2),3),()=>[0,1],[10,12,8],[10,11,8]),s:a[0],e:a[1],w:a[2],bz:bz()}};
  const L1=bein(p.L1),L2=p.L2&&bein(p.L2),A1=p.A1&&arm(p.A1),A2=p.A2&&arm(p.A2);if(!p.T)return {b1:L1,b2:L2,a1:A1,a2:A2,H:p.H};
@@ -156,11 +156,32 @@ function LOCKEN(c,h){const q=[[34,-38,13],[26,-52,15],[10,-62,16],[-8,-64,17],[-
  return q.map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="${c}"/>`).join('')+[[26,-54],[8,-62],[-12,-62],[-32,-50],[-48,-28],[-48,0],[10,-42],[-12,-40],[-30,-18],[-34,12]].map(a=>ln(`M${a[0]-7} ${a[1]+2}A8 8 0 0 1 ${a[0]+7} ${a[1]+1}`,h,2.6)).join('')}
 const BART=c=>p('M-8 6C-6 14 0 16 8 14C18 12 26 21 32 20L42.5 18.6C44 21 42 23 37 23L36 26.5L42 27.5C43 32 42 36 41 40C36 50 22 52 10 46C-2 40 -12 28 -12 10Z',c)+ln('M36 25L42 24.8','#8d4f3d',2.6);
 const falten=(t,c)=>{const at=(i,s)=>{const v=sub(t.P[Math.min(i+1,8)],t.P[Math.max(i-1,0)]),l=len(v);return [t.P[i][0]+v[1]*t.dir/l*s,t.P[i][1]-v[0]*t.dir/l*s]},q=a=>a.map(f).join(' ');return ln(`M${q(at(2,34))}Q${q(at(3,24))} ${q(at(4,14))}`,c,3)+ln(`M${q(at(5,24))}Q${q(at(6,10))} ${q(at(6,-6))}`,c,3)+ln(`M${q(at(6,24))}Q${q(at(7,10))} ${q(at(7,-10))}`,c,3)};
-const buendchen=(l,c)=>{const v=sub(l[2],l[1]),n=[-v[1]/len(v),v[0]/len(v)],q=mix(l[1],l[2],.9);return ln(`M${f(q[0]+n[0]*13)} ${f(q[1]+n[1]*13)}L${f(q[0]-n[0]*13)} ${f(q[1]-n[1]*13)}`,c,3.5)};
+const buendchen=(l,c)=>{const v=sub(l[2],l[1]),n=[-v[1]/len(v),v[0]/len(v)],q=mix(l[1],l[2],.8);return ln(`M${f(q[0]+n[0]*13)} ${f(q[1]+n[1]*13)}L${f(q[0]-n[0]*13)} ${f(q[1]-n[1]*13)}`,c,3.5)};
 const aermel=(a,c,k)=>{const e=mix(a.s,a.e,.56),v=sub(a.e,a.s),l=len(v),n=[-v[1]/l,v[0]/l],o=mix(a.s,a.e,-.24),q=(p,r)=>`${f(p[0]+n[0]*r)} ${f(p[1]+n[1]*r)}`,m=mix(a.s,a.e,.2);return p(`M${q(o,14*k)}Q${q(o,27*k)} ${q(m,29*k)}L${q(e,30*k)}Q${q(mix(a.s,a.e,.6),0)} ${q(e,-30*k)}L${q(m,-29*k)}Q${q(o,-27*k)} ${q(o,-14*k)}Q${q(mix(a.s,a.e,-.34),0)} ${q(o,14*k)}Z`,c,'stroke="#465c72" stroke-width="3.5" stroke-linejoin="round"')};
 const armLinie=(a,c)=>{const m=mix(a.s,a.e,.35),e=mix(a.s,a.e,.8);return ln(`M${f(m[0])} ${f(m[1])}L${f(e[0])} ${f(e[1])}`,c,2.8)};
 const HS=`stroke="${HEMDL}" stroke-width="3.5" stroke-linejoin="round"`,HO=`stroke="${HOSEL}" stroke-width="3.5" stroke-linejoin="round"`;
 const DIR={wade:-1,vorbeuge:-1,katze:-1,wand:-1};
+// Füße (weiße Socken) und Hände: feste Formen, am Gelenk angesetzt und gedreht
+const grad=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+const SOCKE='M-15 -13C-19 -8 -26 -3 -26 7C-26 17 -20 22 -10 22C4 22 12 18.5 24 19C36 20 44 23 57 22.5C68 22 77 20 77.5 13C78 5 70 0 60 -3C46 -7 32 -9 17 -17C8 -22 -8 -21 -15 -13Z';
+const SOCKE_V='M-13 -10C-17 -4 -16 8 -13 18C-10 18 -13 18 -13 10C-13 22 0 17 14 16C32 17 44 20 58 17C71 13 74 6 74 0C74 -8 70 -14 57 -17C43 -19 32 -16 14 -15C2 -16 -8 -17 -13 -10Z';
+const ZEHEN='M-16 -12C-20 -7 -26 -3 -26 7C-26 17 -20 21 -10 21C8 21 22 16 38 18C46 19 50 14 50 6L50 -26C50 -36 34 -38 31 -28L29 -10C24 -13 20 -15 16 -17C8 -22 -8 -21 -16 -12Z';
+const FUSS={hueftrotation:'v',seitbeuge:'v',rueckenrotation:'v'};
+function fussBild(e,l,name,dir,fc,lc,zone){const a=l[2],v=l[3]||mix(l[1],l[2],1.35),art=l.length>4?'z':name==='L2'&&e.id==='seitbeuge'?'s':FUSS[e.id]||'s';let w=grad(a,v),h=e.id==='frosch'?(name==='L1'?1:-1):dir;
+ if(art==='s'&&e.id!=='fusskreisen'){const u=((w%360)+360)%360,r=u<40||u>335,k=u>140&&u<205;if((r&&h>0)||(k&&h<0))w=r?0:180}
+ const d=art==='v'?SOCKE_V:art==='z'?ZEHEN:SOCKE,st=`stroke="${lc}" stroke-width="3.5" stroke-linejoin="round"`,n=zone?'#a5341a':lc;
+ return `<g transform="translate(${f(a[0])} ${f(a[1])}) rotate(${f(w)}) scale(${art==='v'?.86:1} ${art==='v'?.86:h})">`+p(d,fc,st)+(art==='v'?ln('M57 -13Q62 0 57 13',n,2.6):art==='z'?ln('M-25 3Q-14 5 -11 20',n,2.6)+ln('M32 -18L49 -18',n,2.6):ln('M-25 3Q-13 6 -11 21',n,2.6)+ln('M60 -1Q55 9 58 21',n,2.6))+'</g>'}
+const schaft=(l,c,w)=>ln('M'+mix(l[1],l[2],.72).map(f).join(' ')+'L'+mix(l[1],l[2],.99).map(f).join(' '),c,w);
+// [Art, Winkel oder null = Unterarmrichtung, Daumenseite]
+const HAND={hocke:{A1:['o',null,-1]},hueftrotation:{A1:['o',null,-1],A2:['o',null,1]},fersensitz:{A1:['o',38,-1]},zehensitz:{A1:['o',66,-1]},fusskreisen:{A1:['o',2,-1]},vorbeuge:{A1:['g',128,1]},frosch:{A1:['o',null,-1],A2:['o',null,1]},taube:{A1:['f',0,1]},
+ hueftbeuger:{A1:['g',null,-1],A2:['g',52,-1]},seitbeuge:{A1:['o',null,1],A2:['g',null,1]},rueckenrotation:{A1:['o',null,1],A2:['o',null,-1]},katze:{A1:['f',180,-1]},wade:{A1:['f',180,-1]},beinheben:{A1:['o',null,-1]},wand:{A1:['g',165,1]},steht:{A1:['g',null,-1],A2:['o',null,-1]}};
+function handBild(e,a,name,c,q){let [art,w,h]=(HAND[e.id]||{})[name]||['o',null,1];if(q===e.leichtPose&&e.id==='wand')[art,w,h]=['f',180,-1];if(w===null)w=grad(a[1],a[2]);
+ const dk=c===HAUT?'#a2673f':'#8a5a38';let s;
+ if(art==='f'){const d='M-11 -8C-6 -14 6 -12 14 -7C24 -2 40 1 53 4C60 6 60 13 52 13L-4 13C-13 13 -15 0 -11 -8Z';s=p(d,c,S)+p(d,c)+ln('M20 6L50 8',dk,2)+ln('M2 6Q12 1 22 9',dk,2.2)}
+ else{const g=art==='g',F=g?[[-10,34],[-3.5,38],[3.5,37],[10,32]]:[[-10,46],[-3.6,53],[3.4,52],[10,45]],dau=g?'M4 9L22 17':'M4 9L18 18L29 19',hf='M-9 -11C0 -14 12 -16 22 -14L26 0L22 14C12 15 0 13 -9 11Z';
+  const alle=(k,x)=>p(hf,k,`stroke="${k}" stroke-width="${x}" stroke-linejoin="round"`)+F.map(([y,l],i)=>ln(`M18 ${y}L${l} ${f(y*(g?.9:1.08))}`,k,8+x)).join('')+ln(dau,k,9+x);
+  s=alle(BG,4)+alle(c,0)+[-6.8,0,6.8].map((y,i)=>ln(`M24 ${y}L${(g?30:41)-(i===1?-3:0)} ${f(y*1.05)}`,dk,1.9)).join('')}
+ return `<g transform="translate(${f(a[2][0])} ${f(a[2][1])}) rotate(${f(w)}) scale(1.08 ${f(1.08*h)})">${s}</g>`}
 const kopfSeite=(t,dir,dreh)=>{const v=sub(t.H,t.T0);let w=Math.atan2(v[1],v[0])*180/Math.PI+90;if(w>180)w-=360;if(dir<0&&w>90)w-=360;const a=Math.abs(w),g=w*(.75+.25*Math.max(0,Math.min(1,(a-40)/50)));
  return `<g transform="translate(${f(t.H[0])} ${f(t.H[1])}) rotate(${f(g+dreh*dir)}) scale(${dir*1.02} 1.02)">${gesicht(HAUT,HAAR)+BART(HAAR)+LOCKEN(HAAR,'#6b4a38')}</g>`};
 const kopfVorn=(H,w)=>{const q=[[0,-52,19],[-20,-48,18],[20,-48,18],[-38,-34,17],[38,-34,17],[-47,-14,15],[47,-14,15],[-46,6,12],[46,6,12],[-10,-36,16],[10,-36,16],[-28,-28,13],[28,-28,13]];
@@ -170,21 +191,21 @@ const kopfVorn=(H,w)=>{const q=[[0,-52,19],[-20,-48,18],[20,-48,18],[-38,-34,17]
  +q.filter((a,i)=>i<5||i>8).map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="${HAAR}"/>`).join('')+[[0,-58],[-22,-50],[22,-50],[-38,-34],[38,-34],[-10,-36],[12,-36]].map(a=>ln(`M${a[0]-7} ${a[1]+2}A8 8 0 0 1 ${a[0]+7} ${a[1]+1}`,'#6b4a38',2.6)).join('')+'</g>'};
 function koerper(e,q){const front=!!q.B,dir=front?1:(DIR[e.id]||1),t=teile(q,dir,MASS,front||e.frames.length>1);let s='';
  const z=(l,i)=>(e.zone||[]).some(a=>a[0]===l&&(i===2?a[1]>=2:a[1]===i));
- const bein=(b,l,fern)=>b?p(b.f,z(l,2)&&!fern?ZONE:fern?HOSEF:HOSE,HO)+p(b.u,z(l,1)&&!fern?ZONE:fern?HOSEF:HOSE,HO)+(fern?'':buendchen(q[l],z(l,1)?'#a5341a':HOSEL))+p(b.o,z(l,0)&&!fern?ZONE:fern?HOSEF:HOSE,HO):'';
- const arm=(a,c)=>a?p(a.h,c,S)+p(a.u,c,S)+p(a.o,c)+(c===HAUT?armLinie(a,'#a2673f'):'')+aermel(a,c===HAUT?HEMD:'#566f86',MASS.k*(front?.92:1)):'';
+ const bein=(b,l,fern)=>b?schaft(q[l],HOSEL,30)+fussBild(e,q[l],l,dir,z(l,2)&&!fern?ZONE:fern?HOSEF:HOSE,HOSEL,z(l,2)&&!fern)+schaft(q[l],z(l,2)&&!fern?ZONE:fern?HOSEF:HOSE,23)+p(b.u,z(l,1)&&!fern?ZONE:fern?HOSEF:HOSE,HO)+(fern?'':buendchen(q[l],z(l,1)?'#a5341a':HOSEL))+p(b.o,z(l,0)&&!fern?ZONE:fern?HOSEF:HOSE,HO):'';
+ const arm=(a,c,n)=>a?p(a.u,c,S)+handBild(e,q[n],n,c,q)+p(a.u,c)+p(a.o,c)+(c===HAUT?armLinie(a,'#a2673f'):'')+aermel(a,c===HAUT?HEMD:'#566f86',MASS.k*(front?.92:1)):'';
  if(front){const [a,b,c,d]=q.B,m=mix(a,b,.5),h=mix(d,c,.5);
   s+=bein(t.b2,'L2')+bein(t.b1,'L1');
   s+=ln(`M${m.map(f).join(' ')}L${q.H.map(f).join(' ')}`,HAUT,36);
   s+=`<path d="M${[a,b,c,d].map(x=>x.map(f).join(' ')).join('L')}Z" fill="${HEMDL}" stroke="${HEMDL}" stroke-width="43" stroke-linejoin="round"/><path d="M${[a,b,c,d].map(x=>x.map(f).join(' ')).join('L')}Z" fill="${HEMD}" stroke="${HEMD}" stroke-width="36" stroke-linejoin="round"/>`;
   if(z('B',undefined)||(e.zone||[]).some(x=>x[0]==='B'))s+=ln(`M${mix(m,h,.12).map(f).join(' ')}L${mix(m,h,.95).map(f).join(' ')}`,ZONE,26);
-  s+=arm(t.a1,HAUT)+arm(t.a2,HAUT);
+  s+=arm(t.a1,HAUT,'A1')+arm(t.a2,HAUT,'A2');
   const v=sub(q.H,m),w=Math.atan2(v[1],v[0])*180/Math.PI+90;return s+kopfVorn(q.H,e.id==='frosch'?0:Math.max(-40,Math.min(40,w*.8)))}
- s+=t.b2?bein(t.b2,'L2',true):'';s+=t.a2?p(t.a2.h,FERN,S)+p(t.a2.u,FERN,S)+p(t.a2.o,FERN,S):'';
+ s+=t.b2?bein(t.b2,'L2',true):'';s+=t.a2?p(t.a2.u,FERN,S)+handBild(e,q.A2,'A2',FERN,q)+p(t.a2.u,FERN)+p(t.a2.o,FERN,S):'';
  s+=p(t.hals,HAUT)+bein(t.b1,'L1')+p(t.t,HEMD,HS)+falten(t,HEMDL);
  if((e.zone||[]).some(x=>x[0]==='T')){if(e.id==='taube')s+=ln(`M${t.P[6].map(f).join(' ')}L${t.P[8].map(f).join(' ')}`,ZONE,34);else s+=ln('M'+t.P.slice(1,8).map(x=>x.map(f).join(' ')).join('L'),ZONE,22)}
- return s+arm(t.a1,HAUT)+kopfSeite(t,dir,e.id==='steht'?-4:e.id==='katze'?0:-6)}
+ return s+arm(t.a1,HAUT,'A1')+kopfSeite(t,dir,e.id==='steht'?-4:e.id==='katze'?0:-6)}
 function box(e){if(e.ausschnitt)return e.ausschnitt;let x0=1e4,y0=1e4,x1=-1e4,y1=-1e4;const g=(q,r=26)=>{x0=Math.min(x0,q[0]-r);x1=Math.max(x1,q[0]+r);y0=Math.min(y0,q[1]-r);y1=Math.max(y1,q[1]+r)};
- for(const p of [...e.frames,...(e.leichtPose?[e.leichtPose]:[])])for(const k in p){if(k==='H')g(p.H,80);else if(Array.isArray(p[k]))p[k].forEach(q=>g(q))}
+ for(const p of [...e.frames,...(e.leichtPose?[e.leichtPose]:[])])for(const k in p){if(k==='H')g(p.H,80);else if(Array.isArray(p[k]))p[k].forEach((q,i)=>g(q,k[0]==='A'&&i===2?62:26))}
  if(e.wandX)x1=Math.max(x1,e.wandX+26);x0-=30;x1+=30;y0-=20;y1=Math.max(y1,(e.mat||0)+30)+16;
  let w=x1-x0,h=y1-y0;if(w/h<1.5){const n=h*1.5;x0-=(n-w)/2;w=n}else{const n=w/1.5;y0-=(n-h)*.6;h=n}return [x0,y0,w,h].map(Math.round)}
 
@@ -193,11 +214,12 @@ function zeichne(e,q,o={}){const b=box(e);let s='';const M='#d3cab8';
  if(e.matte)s+=`<rect x="${e.matte[0]}" y="${e.matte[1]}" width="${e.matte[2]}" height="${e.matte[3]}" rx="22" fill="${M}"/>`;
  else{const x=b[0]+b[2]*.05,w=b[2]*.9,y=e.mat;s+=e.tief?`<path d="M${x+e.tief*.6} ${y-e.tief}H${x+w-e.tief*.6}L${x+w} ${y+30}H${x}Z" fill="${M}" stroke="${M}" stroke-width="12" stroke-linejoin="round"/>`:`<rect x="${x}" y="${y}" width="${w}" height="16" rx="8" fill="${M}"/>`}
  if(e.wandX)s+=`<rect x="${e.wandX}" y="${b[1]}" width="${b[0]+b[2]-e.wandX}" height="${e.mat-b[1]+16}" fill="#c9bea9"/>`;
- s+=koerper(e,q);
- if(e.kreis&&(o.teil||0)<2){const[x,y]=e.kreis,r=o.teil===1;s+=`<g transform="translate(${x} ${y-10})${r?' scale(-1 1)':''}">${ln('M-62 -58A84 84 0 1 1 -70 46','#3a3a3c',9)}<path d="M-94 62L-52 66L-66 24Z" fill="#3a3a3c"/></g>`}
+ const K=()=>koerper(e,q);
+ if(e.kreis&&(o.teil||0)<2){const[x,y]=e.kreis,r=o.teil===1;s+=`<g transform="translate(${x} ${y-10})${r?' scale(-1 1)':''} rotate(-90)">${ln('M-62 -58A84 84 0 1 1 -70 46','#3a3a3c',9)}<path d="M-94 62L-52 66L-66 24Z" fill="#3a3a3c"/></g>`}
+ s+=K();
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.join(' ')}" role="img" aria-label="Mentor zeigt: ${e.name}">${o.spiegel?`<g transform="translate(${2*b[0]+b[2]} 0) scale(-1 1)">${s}</g>`:s}</svg>`}
 const STEHT={id:'steht',frames:[0],zone:[]},STEHTP={H:[300,92],T:[[290,172],[290,280],[290,398]],L1:[[292,400],[304,545],[286,690],[352,703]],L2:[[288,400],[262,545],[226,680],[290,692]],A1:[[284,208],[222,300],[284,372]],A2:[[300,208],[372,268],[452,226]]};
-const stehend=`<svg viewBox="185 -10 290 740" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${koerper(STEHT,STEHTP)}</svg>`;
+const stehend=`<svg viewBox="185 -10 326 740" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${koerper(STEHT,STEHTP)}</svg>`;
 const gesichtBild=`<svg viewBox="222 14 156 156" aria-hidden="true">${koerper(STEHT,STEHTP)}</svg>`;
 /* ---------- Oberfläche ---------- */
 const CSS=`#dehnen{--b:#e8e2d6;--hell:#f8f4ea;--dkl:#3a3a3c;--t:#1b1b1c;--t2:#5d584f;--kn:#e58d62;position:fixed;inset:0;z-index:35;background:var(--b);color:var(--t);display:none;overflow:hidden;font:16px/1.4 Inter,system-ui,sans-serif;color-scheme:light}
