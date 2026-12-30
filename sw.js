@@ -1,6 +1,6 @@
 // Offline-Speicher: App, Bilder und Bibliothek werden auf dem Gerät gesichert.
 const V='fk-v11';
-const CORE=['./','index.html','dehnen.js','config.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','img/nebel.jpg','img/rast.jpg','img/umarmung.jpg','img/ritter.jpg',
+const CORE=['./','index.html','dehnen.js','config.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','img/nebel.jpg','img/rast.jpg','img/umarmung.jpg','img/ritter.jpg','jsqr.js','qrcode.js',
  'supabase.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
