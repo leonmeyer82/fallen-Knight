@@ -163,6 +163,7 @@ select{width:100%;min-height:44px;background:var(--tief);color:var(--ink);border
 .dq .meta{grid-column:1/-1;margin:0;color:#5d584f}.dq .meta .ser b{display:inline;color:#8f4320}.dq .dots i{border-color:#8d8471}.dq .dots i.d{background:#b0603a;border-color:#b0603a}.dq .dots i.t{outline-color:#b0603a}
 .dq .lnk{color:#5d584f;margin-left:auto;padding:0}
 .fold{display:block;margin:10px 0 4px;color:var(--gold2)}.fixed{color:var(--ok)}
+.daytimes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.daytimes label{display:flex;align-items:center;gap:8px;background:#121915;border:1px solid var(--line);border-radius:10px;padding:4px 8px}.daytimes span{width:24px;font-weight:600}.daytimes input{margin:0;min-height:36px;flex:1;min-width:0;width:100%}
 .weekh{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
 .daytype{display:flex;gap:8px;margin-top:8px}
 .daytype button{flex:1;border:1px solid var(--line);background:transparent;border-radius:10px;padding:10px;min-height:44px}
@@ -540,6 +541,7 @@ function fight(){const done=S.stages.length,ratio=done/STAGES.length;
   <p class="mute" id="scarMsg" style="color:var(--gold2)"></p><div class="row"><button class="btn" id="scarSave" disabled style="opacity:.5">Erst Lehrsatz schreiben</button><button class="btn ghost" data-close>Zurück, noch nicht kämpfen</button></div>`)}
 
 /* ---------- events ---------- */
+document.addEventListener('input',e=>{if(e.target.id==='peTime'){document.querySelectorAll('[data-dt]').forEach(i=>{if(i.dataset.auto!=='0')i.value=e.target.value})}if(e.target.dataset&&e.target.dataset.dt!=null){e.target.dataset.auto='0';PE_TIMES[e.target.dataset.dt]=e.target.value}});
 document.addEventListener('change',e=>{if(e.target.id==='peKind')peVis();if(e.target.id==='wkT'||e.target.id==='weT'){const w=W();if(e.target.value){if(e.target.id==='wkT')w.wk=e.target.value;else w.we=e.target.value;save();renderToday();note('Weckziel gespeichert')}}});
 document.addEventListener('click',e=>{const ab=e.target.closest('#auIn,#auUp,#auSkip,#auOut,#expBtn');
   if(ab){if(ab.id==='auIn')doAuth('in');else if(ab.id==='auUp')doAuth('up');else if(ab.id==='auSkip'){authUI(false);syncLbl('Nur auf diesem Gerät')}
@@ -552,13 +554,13 @@ document.addEventListener('click',e=>{const ab=e.target.closest('#auIn,#auUp,#au
   if(b.dataset.qruse){W().code=b.dataset.qruse;save();closeModal();renderAll();note('Code gespeichert. Häng ihn im Bad auf.');return}
   if(b.id==='bossFold'){PV.bossOpen=!PV.bossOpen;renderBoss();return}
   if(b.dataset.goto){document.querySelector('#nav [data-v='+b.dataset.goto+']').click();return}
-  if(b.dataset.splan){editModal('',TODAY);$('#peKind').value='quest';peVis();$('#peQuest').value=b.dataset.splan;document.querySelectorAll('[data-wdc]').forEach(c=>{c.classList.add('on');c.setAttribute('aria-pressed','true')});return}
+  if(b.dataset.splan){editModal('',TODAY);$('#peKind').value='quest';peVis();$('#peQuest').value=b.dataset.splan;document.querySelectorAll('[data-wdc]').forEach(c=>{c.classList.add('on');c.setAttribute('aria-pressed','true')});peDays();return}
   if(b.dataset.padd!=null){editModal('',b.dataset.padd||TODAY);return}
   if(b.dataset.pedit){editModal(b.dataset.pedit);return}
   if(b.dataset.pday){dayModal(b.dataset.pday);return}
   if(b.dataset.pmode){PV.mode=b.dataset.pmode;PV.off=0;renderPlan();return}
   if(b.dataset.poff){PV.off+=+b.dataset.poff;renderPlan();return}
-  if(b.dataset.wdc!=null){b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));return}
+  if(b.dataset.wdc!=null){document.querySelectorAll('[data-dt]').forEach(i=>{if(i.dataset.auto==='0')PE_TIMES[i.dataset.dt]=i.value});b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));peDays();return}
   if(b.id==='peSave'){peSave(b.dataset.pid);return}
   if(b.id==='peDel'){const id=b.dataset.pid;if(id.startsWith('r:'))S.rec=R().filter(r=>r.id!==id.slice(2));else S.plan=P().filter(x=>x.id!==id);save();closeModal();renderAll();return}
   if(b.dataset.pdone){const it=P().find(x=>x.id===b.dataset.pdone);if(it){it.done=!it.done;it.doneAt=it.done?Date.now():null;if(it.done)give(5,1,['Bestimmung']);else give(5,1,['Bestimmung'],-1);save();renderAll();if($('#modal').classList.contains('on')&&it.d!==TODAY)dayModal(it.d)}return}
@@ -757,7 +759,7 @@ function allQ(){return [...CORE,...SIDE]}
 function itemTitle(it){if(it.kind==='stage')return 'Schatten: '+STAGES[it.ref];if(it.kind==='fokus')return it.title||'Fokusblock';if(it.kind==='quest'){const q=allQ().find(x=>x.id===it.ref);return q?q.n:'Quest'}return it.title||'Aufgabe'}
 function itemsOn(k){const wd=parseKey(k).getDay();
   const a=P().filter(x=>x.d===k&&!x.dropped).map(x=>({...x}));
-  R().forEach(r=>{if(r.days.includes(wd)&&k>=r.from&&!(r.skip||[]).includes(k))a.push({...r,id:'r:'+r.id+':'+k,rid:r.id,d:k,rec:true})});
+  R().forEach(r=>{if(r.days.includes(wd)&&k>=r.from&&!(r.skip||[]).includes(k))a.push({...r,t:(r.times&&r.times[wd])||r.t,id:'r:'+r.id+':'+k,rid:r.id,d:k,rec:true})});
   return a.sort((x,y)=>(x.t||'99').localeCompare(y.t||'99'))}
 function isDone(it){const k=it.d;
   if(it.kind==='stage')return S.stages.includes(+it.ref)||!!it.done;
@@ -821,21 +823,24 @@ function editModal(id,day){let it=null,rec=null;
   <div id="peStageW"><label class="mute" for="peStage">Etappe</label><select id="peStage">${STAGES.map((s,i)=>`<option value="${i}" ${+v.ref===i?'selected':''}>${i+1}. ${esc(s)}${S.stages.includes(i)?' (erledigt)':''}</option>`).join('')}</select></div>
   <div id="peQuestW"><label class="mute" for="peQuest">Quest</label><select id="peQuest">${allQ().filter(q=>q.id!=='fokus').map(q=>`<option value="${q.id}" ${v.ref===q.id?'selected':''}>${esc(q.n)}</option>`).join('')}</select></div>
   <div class="row" style="gap:8px;margin-top:4px"><div style="flex:1;min-width:130px" id="peDateW"><label class="mute" for="peDate">Tag</label><input id="peDate" type="date" value="${v.d||v.from||TODAY}"></div>
-   <div style="flex:1;min-width:100px"><label class="mute" for="peTime">Uhrzeit</label><input id="peTime" type="time" value="${v.t||''}"></div>
+   <div style="flex:1;min-width:100px"><label class="mute" for="peTime">Uhrzeit (Standard)</label><input id="peTime" type="time" value="${v.t||''}"></div>
    <div style="flex:1;min-width:100px"><label class="mute" for="peDur">Dauer (Min.)</label><input id="peDur" type="number" min="5" step="5" value="${v.dur||60}"></div></div>
-  <div id="peRecW"><label class="mute">Wiederholen an</label><div class="wdchips">${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="chip ${days.includes(d)?'on':''}" data-wdc="${d}" aria-pressed="${days.includes(d)}">${WDS[d]}</button>`).join('')}</div><p class="small mute">Leer lassen = nur einmal an diesem Tag.</p></div>
+  <div id="peRecW"><label class="mute">Wiederholen an</label><div class="wdchips">${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="chip ${days.includes(d)?'on':''}" data-wdc="${d}" aria-pressed="${days.includes(d)}">${WDS[d]}</button>`).join('')}</div><div id="peDayTimes"></div><p class="small mute">Leer lassen = nur einmal an diesem Tag. Pro Tag kannst du eine eigene Uhrzeit setzen, z. B. Di–Do abends nach der Arbeit, freitags morgens.</p></div>
   <p class="mute" id="peMsg" style="min-height:1.2em"></p>
   <div class="row"><button class="btn" id="peSave" data-pid="${esc(id||'')}">Speichern</button>${it?`<button class="btn ghost" id="peDel" data-pid="${esc(id)}">${rec?'Wiederholung löschen':'Löschen'}</button>`:''}<button class="btn ghost" data-close>Abbrechen</button></div>`);
-  peVis()}
+  PE_TIMES={...((rec&&rec.times)||{})};peVis();peDays()}
+let PE_TIMES={};
+function peDays(){const el=$('#peDayTimes');if(!el)return;const on=[1,2,3,4,5,6,0].filter(d=>document.querySelector(`[data-wdc="${d}"].on`));const base=$('#peTime').value;
+  el.innerHTML=on.length?`<div class="daytimes">${on.map(d=>`<label><span>${WDS[d]}</span><input type="time" data-dt="${d}" data-auto="${PE_TIMES[d]?0:1}" value="${PE_TIMES[d]||base}"></label>`).join('')}</div>`:''}
 function peVis(){const k=$('#peKind').value;$('#peTitleW').style.display=(k==='task'||k==='fokus')?'':'none';$('#peStageW').style.display=k==='stage'?'':'none';$('#peQuestW').style.display=k==='quest'?'':'none';$('#peRecW').style.display=(k==='quest'||k==='fokus')?'':'none';
   if(k==='fokus'&&!$('#peTitle').value)$('#peTitle').placeholder='Woran? z. B. Rohschnitt, Recht, Akquise'}
 function peSave(id){const k=$('#peKind').value,days=[...document.querySelectorAll('[data-wdc].on')].map(b=>+b.dataset.wdc);
-  const o={kind:k,t:$('#peTime').value,dur:Math.max(5,+$('#peDur').value||60)};
+  const o={kind:k,t:$('#peTime').value,dur:Math.max(5,+$('#peDur').value||60)};const times={};document.querySelectorAll('[data-dt]').forEach(i=>{if(i.value&&i.value!==o.t)times[i.dataset.dt]=i.value});
   if(k==='task'||k==='fokus')o.title=$('#peTitle').value.trim();if(k==='stage')o.ref=+$('#peStage').value;if(k==='quest')o.ref=$('#peQuest').value;
   if(k==='task'&&!o.title){$('#peMsg').textContent='Bitte kurz beschreiben, was du machst.';return}
   const date=$('#peDate').value||TODAY;
-  if(id&&id.startsWith('r:')){const r=R().find(x=>x.id===id.slice(2));Object.assign(r,o,{days:days.length?days:r.days})}
-  else if(days.length&&(k==='quest'||k==='fokus')){if(id){const i=P().findIndex(x=>x.id===id);if(i>=0)P().splice(i,1)}R().push({id:uid(),...o,days,from:date})}
+  if(id&&id.startsWith('r:')){const r=R().find(x=>x.id===id.slice(2));Object.assign(r,o,{days:days.length?days:r.days,times})}
+  else if(days.length&&(k==='quest'||k==='fokus')){if(id){const i=P().findIndex(x=>x.id===id);if(i>=0)P().splice(i,1)}R().push({id:uid(),...o,days,times,from:date})}
   else if(id){Object.assign(P().find(x=>x.id===id),o,{d:date})}
   else P().push({id:uid(),...o,d:date,done:false});
   save();closeModal();renderAll();note('Eingeplant')}
