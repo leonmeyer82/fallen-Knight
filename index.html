@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-gebiet="weite">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#0f1512">
+<meta name="theme-color" content="#1d2530">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,14 +21,17 @@
 /* VOICE: still, ernst, warm – wie ein Abend nach dem Kampf
    IDEA: das Logbuch eines wandernden Ritters; die Landschaft ist der Lohn
    PICTURE: Golden-Hour-Wiese mit Ritter, Gegner am Horizont, Gras im Wind
-   COLOUR+TYPE: tiefes Nachtgrün, Abendgold, ein Rot (die Blume) · Cormorant + Inter
+   COLOUR+TYPE: Farben des Gebiets (Region I: Nebelblau), Kupfer als einziger Akzent, ein Rot (die Blume) · Cormorant + Inter
    LAYOUT: App-Gerüst, Szene oben, Inhalte darunter, Navigation unten */
-:root{color-scheme:dark;--bg:#0f1512;--panel:#17201b;--line:#2a362f;--ink:#ece4d2;--mute:#a69d8a;--gold:#e0a64a;--gold2:#f2c97a;--red:#c8323a;--ok:#8fb36a}
+:root{color-scheme:dark;--gold:#e9976d;--gold2:#f6bd9a;--red:#c8323a;--ok:#9dbfa0}
+/* Gebietsfarben: Jede Region bekommt hier einen Satz. Akzent, Aufbau und Schrift bleiben überall gleich.
+   bg Grund · panel Flächen · tief Eingaben und Balken · zelle Kalender · line Linien · ink Text · mute Nebentext · leiste Navigation · an gewählter Zustand · punkt leere Punkte */
+:root,:root[data-gebiet=weite]{--bg:#1d2530;--panel:#2a3543;--tief:#161c25;--zelle:#222c39;--line:#435264;--ink:#eceff2;--mute:#b0bbc7;--leiste:#161c25ee;--an:#41393a;--punkt:#738296}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
-input,textarea{font:16px/1.4 Inter,sans-serif;color:var(--ink);background:#0c110e;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+input,textarea{font:16px/1.4 Inter,sans-serif;color:var(--ink);background:var(--tief);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
 input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -47,13 +50,13 @@ body.reise .top{display:none}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
 .card h2{font-size:24px;margin-bottom:6px}.card h3{font-size:20px;margin:14px 0 6px}
 .mute{color:var(--mute);font-size:14px}
-.bar{height:10px;background:#0b0f0c;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar{height:10px;background:var(--tief);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px}
 .btn{background:var(--gold);color:#1a130a;border:0;border-radius:12px;padding:12px 16px;font-weight:600;min-height:44px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .view{display:none}.view.on{display:block}
-.note{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:20;background:#2b2214;border:1px solid var(--gold);color:var(--gold2);border-radius:99px;padding:8px 14px;font-size:13px;max-width:90vw;text-align:center}.note:empty{display:none}
+.note{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:20;background:var(--an);border:1px solid var(--gold);color:var(--gold2);border-radius:99px;padding:8px 14px;font-size:13px;max-width:90vw;text-align:center}.note:empty{display:none}
 </style>
 <header class="top">
   <div><h1>The Fallen Knight</h1><small id="regionLine">Region I · Die Weite</small></div>
@@ -99,7 +102,7 @@ body.reise .top{display:none}
 #fokus .time{font-family:Cormorant,serif;font-size:clamp(72px,18vw,140px);font-weight:600;line-height:1;letter-spacing:1px}
 #fokus .sel{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 #fokus .sel button{border:1px solid #ffffff44;background:#00000055;border-radius:10px;padding:10px 14px;min-height:44px;color:#f4ead6}
-#fokus .sel button.on{border-color:var(--gold);background:#2b2214;color:var(--gold2)}
+#fokus .sel button.on{border-color:var(--gold);background:var(--an);color:var(--gold2)}
 #fokus select,#fokus input{background:#000000aa;border:1px solid #ffffff44;color:#f4ead6;border-radius:10px;padding:10px 12px;min-height:44px;width:100%;font:16px Inter,sans-serif}
 #fokus .breath{margin:34px 0;width:150px;height:150px;background:#00000040;border-radius:50%;border:2px solid var(--gold2);display:grid;place-items:center;font-size:15px;transition:transform 4.5s ease-in-out}
 #fokus .hp{width:min(420px,90%);height:10px;border-radius:99px;background:#ffffff22;overflow:hidden}
@@ -111,7 +114,7 @@ body.reise .top{display:none}
 #auth{position:fixed;inset:0;z-index:40;background:#05080aee;display:none;align-items:center;justify-content:center;padding:16px}#auth.on{display:flex}
 .pslide img{width:100%;border-radius:12px;display:block;margin:6px 0 10px}
 </style>
-<div class="wrap"><div id="testBar" style="display:none;background:#3a2410;border:1px solid var(--gold);color:var(--gold2);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:4px">Testmodus: Alles darf angeklickt werden, nichts wird gespeichert. Beim Beenden springt alles auf den echten Stand zurück. <div style="margin-top:8px;color:var(--ink)">Testdatum: <b id="testDate"></b></div><div class="row" style="margin-top:8px"><button class="btn ghost" data-jump="1">+1 Tag</button><button class="btn ghost" data-jump="7">+7 Tage</button><button class="btn ghost" data-jump="boss">Zum Kampftag</button><button class="btn ghost" data-jump="0">Heute</button></div><button class="btn" id="testEnd" style="margin-top:8px;width:100%">Testmodus beenden</button></div></div>
+<div class="wrap"><div id="testBar" style="display:none;background:var(--an);border:1px solid var(--gold);color:var(--gold2);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:4px">Testmodus: Alles darf angeklickt werden, nichts wird gespeichert. Beim Beenden springt alles auf den echten Stand zurück. <div style="margin-top:8px;color:var(--ink)">Testdatum: <b id="testDate"></b></div><div class="row" style="margin-top:8px"><button class="btn ghost" data-jump="1">+1 Tag</button><button class="btn ghost" data-jump="7">+7 Tage</button><button class="btn ghost" data-jump="boss">Zum Kampftag</button><button class="btn ghost" data-jump="0">Heute</button></div><button class="btn" id="testEnd" style="margin-top:8px;width:100%">Testmodus beenden</button></div></div>
 <main class="wrap">
 <section id="v-reise" class="view on">
   <div class="scene" id="scene" role="button" tabindex="0" aria-label="Szene. Tippen für Details"></div>
@@ -130,7 +133,7 @@ body.reise .top{display:none}
 .xp{font-size:12px;color:var(--gold2);white-space:nowrap}
 .rhythm{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);margin:2px 0 4px}
 .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:5px;font-size:12px;color:var(--mute,#9aa39c)}
-.dots{display:inline-flex;gap:4px}.dots i{width:9px;height:9px;border-radius:50%;border:1px solid #5b6159;display:block}.dots i.d{background:var(--gold);border-color:var(--gold)}.dots i.r{background:#4a5a66;border-color:#4a5a66}.dots i.t{outline:1px solid var(--gold2);outline-offset:1px}
+.dots{display:inline-flex;gap:4px}.dots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--punkt);display:block}.dots i.d{background:var(--gold);border-color:var(--gold)}.dots i.r{background:#7f93a8;border-color:#7f93a8}.dots i.t{outline:1px solid var(--gold2);outline-offset:1px}
 .ser b{color:var(--gold2);font-weight:600}
 .chk.go{width:auto;padding:0 10px;font-size:13px;color:var(--gold2)}
 .pi{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.pi.dn .pb b{text-decoration:line-through;opacity:.6}
@@ -138,28 +141,38 @@ body.reise .top{display:none}
 .pb{flex:1;min-width:0;text-align:left;background:none;border:0;color:inherit;padding:0;cursor:pointer}.pb b{display:block;font-weight:600}.pb span{font-size:12px;color:var(--mute)}
 .k-stage .pt{color:var(--gold2)}.k-fokus .pt{color:#9ec3d6}.k-quest .pt{color:var(--ok)}
 .weekgrid{display:grid;gap:8px}@media(min-width:1000px){.weekgrid{grid-template-columns:repeat(7,1fr)}}
-.wd{background:#121915;border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:left;color:inherit;min-height:60px}.wd.today{border-color:var(--gold)}.wd.past{opacity:.75}
+.wd{background:var(--zelle);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:left;color:inherit;min-height:60px}.wd.today{border-color:var(--gold)}.wd.past{opacity:.75}
 .wdh{font-size:13px;color:var(--mute);margin-bottom:4px}.wdh b{color:var(--ink)}
-.wi{font-size:13px;padding:3px 0 3px 8px;border-left:3px solid #5b6159;margin:3px 0;line-height:1.3}.wi span{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}.wi.dn{opacity:.5;text-decoration:line-through}.wi.empty{border:0;color:var(--mute);padding-left:0}
+.wi{font-size:13px;padding:3px 0 3px 8px;border-left:3px solid var(--punkt);margin:3px 0;line-height:1.3}.wi span{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}.wi.dn{opacity:.5;text-decoration:line-through}.wi.empty{border:0;color:var(--mute);padding-left:0}
 .wi.k-stage{border-color:var(--gold)}.wi.k-fokus{border-color:#7aa6bd}.wi.k-quest{border-color:var(--ok)}.wi.k-task{border-color:#c9bfa9}
 .monthgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.mh{font-size:11px;color:var(--mute);text-align:center}
-.md{aspect-ratio:1/1.05;background:#121915;border:1px solid var(--line);border-radius:9px;color:inherit;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;font-size:13px}.md.today{border-color:var(--gold)}.md.past{opacity:.7}
+.md{aspect-ratio:1/1.05;background:var(--zelle);border:1px solid var(--line);border-radius:9px;color:inherit;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;font-size:13px}.md.today{border-color:var(--gold)}.md.past{opacity:.7}
 .md em{font-style:normal;font-size:8px;color:var(--gold2);letter-spacing:.03em}.mdots{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}.mdots i{width:6px;height:6px;border-radius:50%;background:#c9bfa9}.mdots i.k-stage{background:var(--gold)}.mdots i.k-fokus{background:#7aa6bd}.mdots i.k-quest{background:var(--ok)}.mdots i.dn{opacity:.35}
 .wdchips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}.chip{min-width:40px;min-height:38px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit}.chip.on{background:var(--gold);color:#1a130a;border-color:var(--gold)}
-select{width:100%;min-height:44px;background:#0f1512;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px}
+select{width:100%;min-height:44px;background:var(--tief);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px}
 @media(min-width:1000px){#v-plan .card:last-child{grid-column:1/-1}}
+#qHero{position:relative;height:clamp(170px,30vh,280px);margin:0 calc(50% - 50vw) -8px;background:url(img/nebel.jpg) 14% 62%/cover}
+@media(min-width:1000px){#qHero{background-position:50% 58%}}
+#qHero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),transparent 22%,transparent 45%,var(--bg))}
+#qHero div{position:absolute;z-index:1;left:max(16px,calc(50vw - 544px));bottom:34px}#qHero h2{font-size:34px}#qHero p{margin:0}
+.dq{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;background:#e8e2d6;color:#1b1b1c;border-radius:16px;padding:12px;margin:4px 0 12px}
+.dq .mf{width:58px;height:58px;border-radius:50%;background:#d8cfbd;overflow:hidden}.dq .mf svg{width:100%;height:100%;display:block}
+.dq b{display:block;font-weight:600}.dq span{font-size:13px;color:#5d584f}.dq .btn{background:#3a3a3c;color:#f0efed}
+.dq .meta{grid-column:1/-1;margin:0;color:#5d584f}.dq .meta .ser b{display:inline;color:#8f4320}.dq .dots i{border-color:#8d8471}.dq .dots i.d{background:#b0603a;border-color:#b0603a}.dq .dots i.t{outline-color:#b0603a}
+.dq .lnk{color:#5d584f;margin-left:auto;padding:0}
 .fold{display:block;margin:10px 0 4px;color:var(--gold2)}.fixed{color:var(--ok)}
 .weekh{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
 .daytype{display:flex;gap:8px;margin-top:8px}
 .daytype button{flex:1;border:1px solid var(--line);background:transparent;border-radius:10px;padding:10px;min-height:44px}
-.daytype button.on{background:#2b2214;border-color:var(--gold)}
+.daytype button.on{background:var(--an);border-color:var(--gold)}
 .stage{display:flex;align-items:center;gap:10px;padding:8px 0}
 .stg{padding:10px 0;border-top:1px solid var(--line)}.stg-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}.stg-h b{flex:1;font-weight:600}.stg-h .mute{font-size:13px;white-space:nowrap}
 .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-size:12px;color:#1a130a}.dot.on{background:var(--gold)}
 .btn.sm{min-height:38px;padding:7px 14px;font-size:14px}.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:13px;min-height:36px}
-.hp2{height:10px;border-radius:99px;background:#0b0f0c;border:1px solid var(--line);overflow:hidden;margin-bottom:6px}.hp2 i{display:block;height:100%;background:linear-gradient(90deg,#7a1f24,#c8323a)}
+.hp2{height:10px;border-radius:99px;background:var(--tief);border:1px solid var(--line);overflow:hidden;margin-bottom:6px}.hp2 i{display:block;height:100%;background:linear-gradient(90deg,#7a1f24,#c8323a)}
 </style>
 <section id="v-quests" class="view">
+  <div id="qHero" class="span"><div><p>Region I</p><h2>Die Weite</h2></div></div>
   <div class="card">
     <h2 id="qDate">Heute</h2>
     <p class="mute" id="qSoll"></p><p class="small mute" style="margin-top:6px">Häkchen gelten nur für heute. Um 4 Uhr morgens beginnt ein neuer Tag, alles ist wieder offen. Deine Serien und Gesamttage bleiben gespeichert. Verhakt? Einfach nochmal tippen, dann wird es zurückgenommen.</p>
@@ -175,7 +188,7 @@ select{width:100%;min-height:44px;background:#0f1512;color:var(--ink);border:1px
 <style>
 .knightBox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
 @media(max-width:600px){.knightBox{grid-template-columns:1fr}}
-.knight{aspect-ratio:3/4;background:radial-gradient(ellipse at 50% 30%,#3a2a16,#121813 70%);border-radius:16px;border:1px solid var(--line);position:relative;overflow:hidden}
+.knight{aspect-ratio:3/4;background:radial-gradient(ellipse at 50% 30%,#4a5a6d,var(--tief) 72%);border-radius:16px;border:1px solid var(--line);position:relative;overflow:hidden}
 .knight svg,.octa svg{width:100%;height:100%;display:block}
 .octa{aspect-ratio:1}
 .set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.set>button,.set>.pill{flex:none}
@@ -201,7 +214,7 @@ select{width:100%;min-height:44px;background:#0f1512;color:var(--ink);border:1px
   </div>
   <div class="card"><h2>Rüstungssets</h2><p class="mute">Nur komplette Sets. Haltbarkeit sinkt bei Niederlagen; jeder Tagessieg repariert 10 Punkte.</p><div id="sets"></div></div>
   <div class="card"><h2>Rast-Marken</h2><p class="mute">5 pro Jahr, je bis zu 7 Tage. Während der Rast wartet der Gegner.</p><div class="rast" id="rastDots"></div><div id="rastCtl"></div></div>
-  <div class="card"><h2>Konto und Sync</h2><p class="mute">Status: <b id="syncState">…</b> · App-Version 9</p><div class="row"><button class="btn ghost" id="expBtn">Sicherung herunterladen</button><button class="btn ghost" id="auOut">Abmelden</button></div></div>
+  <div class="card"><h2>Konto und Sync</h2><p class="mute">Status: <b id="syncState">…</b> · App-Version 10</p><div class="row"><button class="btn ghost" id="expBtn">Sicherung herunterladen</button><button class="btn ghost" id="auOut">Abmelden</button></div></div>
   <div class="card"><h2>Narben</h2><p class="mute">Jede Niederlage hinterlässt eine Narbe und einen Lehrsatz. Jede Narbe stärkt ein Attribut.</p><div id="scars"></div></div>
 </section>
 
@@ -223,7 +236,7 @@ select{width:100%;min-height:44px;background:#0f1512;color:var(--ink);border:1px
 </main>
 
 <style>
-nav{position:fixed;left:0;right:0;bottom:0;background:#0b100dee;backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--leiste);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav button{flex:1;max-width:190px;background:none;border:0;padding:10px 4px 12px;min-height:60px;color:var(--mute);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:4px}
 nav button svg{width:22px;height:22px}
 nav button.on{color:var(--gold2)}
@@ -254,6 +267,7 @@ body.atHero nav button{color:#e9e1cf}body.atHero nav button.on{color:var(--gold2
 <button class="lnk" id="auSkip" style="margin-top:8px">Erst mal ohne Sync weiter</button></div></div>
 <div class="modal" id="modal"><div class="card" id="modalBody"></div></div>
 
+<script src="dehnen.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -462,12 +476,15 @@ function renderKasse(){const mk=TODAY.slice(0,7),val=+(S.revenue[mk]||0),max=TOL
   <div class="row"><input id="revIn" type="number" min="0" step="50" placeholder="Umsatz diesen Monat (€)" style="max-width:220px"><button class="btn ghost" id="revSave">Eintragen</button></div>`}
 function qRow(q,on,extra=''){const btn=(q.id==='fokus'&&!on)?`<button class="chk go" data-fokus aria-label="Fokusblock im Fokus-Modus starten">Start</button>`:`<button class="chk ${on?'on':''}" data-q="${q.id}" aria-label="${esc(q.n)}">${on?'✓':''}</button>`;
   return `<div class="q">${btn}<div class="t"><b>${esc(q.n)}</b>${q.d?`<span>${esc(q.d)}</span>`:''}${extra}${metaHtml(q.id)}</div><span class="xp">+${q.xp}</span></div>`}
+function dehnCard(){const on=D.done.dehnen;return `<div class="dq"><div class="mf">${FKDehnen.gesicht}</div><div><b>Dehnen</b><span>${FKDehnen.schritte.at(-1).i+1} Übungen, ${FKDehnen.minuten()} min${on?' · heute erledigt':''}</span></div><button class="btn" data-dehnen>${on?'Nochmal':'Starten'}</button><div class="meta">${metaHtml('dehnen')}<button class="lnk" data-q="dehnen">${on?'Zurücknehmen':'Ohne Mentor gemacht'}</button></div></div>`}
+function dehnOpen(){const mo=addDays(TODAY,-((parseKey(TODAY).getDay()+6)%7));
+  FKDehnen.open({woche:L('dehnen').filter(k=>k>=mo&&k<=TODAY).length,fertig(){if(D.done.dehnen)return 'Heute schon eingetragen.';const q=SIDE.find(s=>s.id==='dehnen');mark(q.id,true);give(q.xp,q.g,q.a);save();return `Quest abgehakt, +${q.xp} Erfahrung.`},zu(){renderAll()}})}
 function renderQuests(){const dt=parseKey(TODAY);
   $('#qDate').textContent=WD[dt.getDay()]+', '+dt.toLocaleDateString('de-DE',{day:'numeric',month:'long'});
   $('#qSoll').textContent='Alle fünf Kern-Quests sind jeden Tag Pflicht, auch am Wochenende.'+(D.won?' Tagessieg erreicht.':'');
   const soll=sollList(),n=soll.filter(c=>D.done[c.id]).length;$('#qBar').style.width=(n/soll.length*100)+'%';
   $('#coreList').innerHTML=CORE.map(c=>qRow(c,D.done[c.id])).join('');
-  const sun=dt.getDay()===0;const recQ=new Set(R().filter(r=>r.kind==='quest').map(r=>r.ref));$('#sideList').innerHTML=SIDE.filter(s=>!s.sonntag).map(s=>qRow(s,D.done[s.id],recQ.has(s.id)?'<span class="fixed"> · fest eingeplant, steht auf der Reise-Seite</span>':`<button class="lnk" data-splan="${s.id}" style="display:block;margin-top:2px">fest einplanen</button>`)).join('');
+  const sun=dt.getDay()===0;const recQ=new Set(R().filter(r=>r.kind==='quest').map(r=>r.ref));$('#sideList').innerHTML=dehnCard()+(recQ.has('dehnen')?'':'<button class="lnk" data-splan="dehnen" style="margin-top:-10px">Dehnen fest einplanen</button>')+SIDE.filter(s=>!s.sonntag&&s.id!=='dehnen').map(s=>qRow(s,D.done[s.id],recQ.has(s.id)?'<span class="fixed"> · fest eingeplant, steht auf der Reise-Seite</span>':`<button class="lnk" data-splan="${s.id}" style="display:block;margin-top:2px">fest einplanen</button>`)).join('');
   const kr=SIDE.find(s=>s.sonntag);$('#weekList').innerHTML=`<p class="rhythm weekh">Wöchentlich</p>`+(sun?qRow(kr,D.done[kr.id]):`<div class="q" style="opacity:.6"><span class="chk" aria-hidden="true"></span><div class="t"><b>${esc(kr.n)}</b><span>Öffnet am Sonntag</span>${metaHtml(kr.id)}</div><span class="xp">+${kr.xp}</span></div>`);
   $('#vowList').innerHTML=VOWS.map(v=>`<div class="q"><button class="chk ${D.done[v.id]?'on':''}" data-vow="${v.id}" aria-label="${esc(v.n)}">${D.done[v.id]?'✓':''}</button><div class="t"><b>${esc(v.n)}</b><span>${esc(v.d)}</span>${metaHtml(v.id)}</div><span class="xp">+8</span></div>`).join('');
   const sp=D.spaeher||['','',''],spOk=sp.every(x=>x.trim().length>2);
@@ -479,9 +496,9 @@ function renderRitter(){const c=SETS.find(z=>z.id===S.set);const l=lvlOf(S.xp);
   $('#knight').innerHTML=`<img src="img/ritter.jpg" alt="Der Ritter von hinten im Nebel, Schwert in der Hand" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span class="ph">Testbild</span>`;
   const max=Math.max(60,...ATTR.map(a=>S.attr[a]||0)),R=80,pts=ATTR.map((a,i)=>{const an=-Math.PI/2+i*Math.PI/4,v=(S.attr[a]||0)/max;return[Math.cos(an),Math.sin(an),v]});
   const ring=f=>pts.map(([x,y])=>`${(x*R*f).toFixed(1)},${(y*R*f).toFixed(1)}`).join(' ');
-  $('#octa').innerHTML=`<svg viewBox="-160 -112 320 224">${[.33,.66,1].map(f=>`<polygon points="${ring(f)}" fill="none" stroke="#2f3b33"/>`).join('')}
-  <polygon points="${pts.map(([x,y,v])=>`${(x*R*Math.max(.04,v)).toFixed(1)},${(y*R*Math.max(.04,v)).toFixed(1)}`).join(' ')}" fill="#e0a64a55" stroke="#f2c97a" stroke-width="1.5"/>
-  ${pts.map(([x,y],i)=>`<text x="${(x*(R+16)).toFixed(1)}" y="${(y*(R+16)+4).toFixed(1)}" font-size="12" fill="#cfc6b2" text-anchor="${Math.abs(x)<.2?'middle':x>0?'start':'end'}">${ATTR[i]} ${S.attr[ATTR[i]]||0}</text>`).join('')}</svg>`;
+  $('#octa').innerHTML=`<svg viewBox="-160 -112 320 224">${[.33,.66,1].map(f=>`<polygon points="${ring(f)}" fill="none" stroke="var(--line)"/>`).join('')}
+  <polygon points="${pts.map(([x,y,v])=>`${(x*R*Math.max(.04,v)).toFixed(1)},${(y*R*Math.max(.04,v)).toFixed(1)}`).join(' ')}" fill="#e9976d55" stroke="#f6bd9a" stroke-width="1.5"/>
+  ${pts.map(([x,y],i)=>`<text x="${(x*(R+16)).toFixed(1)}" y="${(y*(R+16)+4).toFixed(1)}" font-size="12" fill="var(--ink)" text-anchor="${Math.abs(x)<.2?'middle':x>0?'start':'end'}">${ATTR[i]} ${S.attr[ATTR[i]]||0}</text>`).join('')}</svg>`;
   $('#sets').innerHTML=SETS.map(s=>{const own=S.owned.includes(s.id),worn=S.set===s.id,can=!own&&S.gold>=s.cost&&l>=s.lvl;
     return `<div class="set"><div><b>${esc(s.n)}</b><div class="mute">${esc(s.d)} · ab Stufe ${s.lvl}${s.cost?` · ${s.cost} Gold`:''}</div></div>${worn?'<span class="pill">getragen</span>':own?`<button class="btn ghost" data-wear="${s.id}">Anlegen</button>`:`<button class="btn ${can?'':'ghost'}" data-buy="${s.id}" ${can?'':'disabled'}>Kaufen</button>`}</div>`}).join('');
   const yr=TODAY.slice(0,4),used=S.rast.filter(r=>r.from.slice(0,4)===yr).length;
@@ -514,7 +531,7 @@ function fight(){const done=S.stages.length,ratio=done/STAGES.length;
   <p class="mute">Gold −30 %, Rüstung −40 Haltbarkeit. Was hat dich aufgehalten? Ein Satz, ehrlich.</p>
   <textarea id="lehre" rows="2" placeholder="Lehrsatz"></textarea>
   <label class="mute" for="scarAttr">Welches Attribut stärkt diese Narbe?</label>
-  <select id="scarAttr" style="width:100%;margin:6px 0 12px;min-height:44px;background:#0c110e;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px">${ATTR.map(a=>`<option>${a}</option>`).join('')}</select>
+  <select id="scarAttr" style="width:100%;margin:6px 0 12px;min-height:44px;background:var(--tief);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px">${ATTR.map(a=>`<option>${a}</option>`).join('')}</select>
   <p class="mute" id="scarMsg" style="color:var(--gold2)"></p><div class="row"><button class="btn" id="scarSave" disabled style="opacity:.5">Erst Lehrsatz schreiben</button><button class="btn ghost" data-close>Zurück, noch nicht kämpfen</button></div>`)}
 
 /* ---------- events ---------- */
@@ -556,6 +573,7 @@ document.addEventListener('click',e=>{const ab=e.target.closest('#auIn,#auUp,#au
   if(b.id==='fPlAdd'){const n=$('#fPlName').value.trim()||'Playlist',u=$('#fPlUrl').value.trim();
     if(!/^https:\/\/(open\.spotify\.com|spotify\.link|(www\.|music\.|m\.)?youtube\.com|youtu\.be)\//.test(u)){note('Bitte einen Spotify- oder YouTube-Link einfügen');return}
     pls().push({name:n.slice(0,40),url:u});S.plSel=pls().length-1;save();fRender();return}
+  if(b.hasAttribute('data-dehnen')){dehnOpen();return}
   if(b.hasAttribute('data-fokus')){fOpen();return}
   if(b.dataset.fstage!=null){FX.task='Endgegner: '+STAGES[+b.dataset.fstage];fOpen();return}
   if(b.dataset.unstage!=null){const i=+b.dataset.unstage;S.stages=S.stages.filter(x=>x!==i);give(30,10,['Handwerk','Leidenschaft'],-1);save();renderAll();return}
@@ -742,6 +760,7 @@ function durTxt(m){m=+m||0;return m>=60?(Math.floor(m/60)+' h'+(m%60?' '+m%60+' 
 function planAction(it){const dn=isDone(it),today=it.d===TODAY;
   if(it.kind==='stage')return dn?`<span class="chk on" aria-label="erledigt">✓</span>`:`<button class="chk go" data-fstage="${it.ref}" aria-label="Etappe im Fokus-Modus kämpfen">Kampf</button>`;
   if(it.kind==='fokus')return dn?`<span class="chk on" aria-label="erledigt">✓</span>`:(today?`<button class="chk go" data-fokus aria-label="Fokusblock starten">Start</button>`:`<span class="chk" aria-hidden="true"></span>`);
+  if(it.kind==='quest'&&it.ref==='dehnen'&&today&&!dn)return `<button class="chk go" data-dehnen aria-label="Dehnen mit Mentor starten">Start</button>`;
   if(it.kind==='quest')return today?`<button class="chk ${dn?'on':''}" data-q="${it.ref}" aria-label="${esc(itemTitle(it))}">${dn?'✓':''}</button>`:`<span class="chk ${dn?'on':''}">${dn?'✓':''}</span>`;
   return `<button class="chk ${dn?'on':''}" data-pdone="${it.id}" aria-label="${esc(itemTitle(it))} erledigt">${dn?'✓':''}</button>`}
 function planRow(it,opts={}){const dn=isDone(it);
@@ -822,9 +841,9 @@ const ld=lsGet('fk_day_'+TODAY);if(ld)D={...D,...ld};
 migrateLog();renderAll();seedPlan();
 if(!S.prolog)prolog();
 if(S.activeFocus)setTimeout(fResume,50);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!TEST&&dkey(new Date(Date.now()-DAYSHIFT))!==REAL&&!S.activeFocus)location.reload()});
-const APPV='9';
-async function checkUpdate(){if(TEST||S.activeFocus||!navigator.onLine)return;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!TEST&&dkey(new Date(Date.now()-DAYSHIFT))!==REAL&&!S.activeFocus&&!FKDehnen.aktiv())location.reload()});
+const APPV='10';
+async function checkUpdate(){if(TEST||S.activeFocus||FKDehnen.aktiv()||!navigator.onLine)return;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();
   if(j.v&&j.v!==APPV){const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{});
     if(!sessionStorage.getItem('fk_upd_'+j.v)){sessionStorage.setItem('fk_upd_'+j.v,1);location.reload()}}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});

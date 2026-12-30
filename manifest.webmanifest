@@ -1,2 +1,2 @@
-{"name":"The Fallen Knight","short_name":"Fallen Knight","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#0f1512","theme_color":"#0f1512","lang":"de",
+{"name":"The Fallen Knight","short_name":"Fallen Knight","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#1d2530","theme_color":"#1d2530","lang":"de",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
